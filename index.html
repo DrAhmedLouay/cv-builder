@@ -382,10 +382,24 @@
               </button>
             </div>
             <div class="section-body">
-              <p class="field-hint" style="margin-top:0;margin-bottom:14px;" data-i18n="aiAssistantHint">يقترح ملخصًا مهنيًا، مهارات، نقاط خبرة، وشهادات تدريبية بناءً على المسمى والبيانات الحالية. يمكنك تطبيق الاقتراحات بنقرة.</p>
+              <p class="field-hint" style="margin-top:0;margin-bottom:14px;" data-i18n="aiAssistantHint">اختر نوع الاقتراح ثم ولّد عدة خيارات (ملخص، مهارات، مهام/خبرات، دورات…). يمكنك توليد المزيد وتطبيق أي اقتراح بنقرة.</p>
+              <div class="ai-controls">
+                <label class="field ai-type-field">
+                  <span data-i18n="aiTypeLabel">نوع الاقتراح</span>
+                  <select id="aiSuggestType" class="ai-select">
+                    <option value="all" data-i18n="aiTypeAll">مزيج (الكل)</option>
+                    <option value="summary" data-i18n="aiTypeSummary">ملخص مهني</option>
+                    <option value="skills" data-i18n="aiTypeSkills">مهارات</option>
+                    <option value="bullets" data-i18n="aiTypeBullets">نقاط خبرة/إنجازات</option>
+                    <option value="roles" data-i18n="aiTypeRoles">مهام ومسؤوليات وظيفية</option>
+                    <option value="courses" data-i18n="aiTypeCourses">شهادات ودورات</option>
+                  </select>
+                </label>
+              </div>
               <div class="ai-actions-row">
-                <button class="secondary-btn" id="aiSuggestBtn" type="button" data-i18n="aiSuggestBtn">اقتراح تحسينات</button>
-                <button class="ghost-btn" id="aiClearBtn" type="button" data-i18n="aiClearBtn">مسح الاقتراحات</button>
+                <button class="secondary-btn" id="aiSuggestBtn" type="button" data-i18n="aiSuggestBtn">توليد اقتراحات</button>
+                <button class="ghost-btn" id="aiMoreBtn" type="button" data-i18n="aiMoreBtn">اقتراحات أخرى</button>
+                <button class="ghost-btn" id="aiClearBtn" type="button" data-i18n="aiClearBtn">مسح</button>
               </div>
               <div id="aiSuggestions" class="ai-suggestions"></div>
             </div>

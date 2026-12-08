@@ -79,9 +79,17 @@
       itemDesc: 'الوصف',
       addSectionItem: 'إضافة عنصر',
       aiAssistantTitle: 'تحسين السيرة بالذكاء الاصطناعي',
-      aiAssistantHint: 'يقترح ملخصًا مهنيًا، مهارات، نقاط خبرة، وشهادات تدريبية بناءً على المسمى والبيانات الحالية. يمكنك تطبيق الاقتراحات بنقرة.',
-      aiSuggestBtn: 'اقتراح تحسينات',
-      aiClearBtn: 'مسح الاقتراحات',
+      aiAssistantHint: 'اختر نوع الاقتراح ثم ولّد عدة خيارات (ملخص، مهارات، مهام/خبرات، دورات…). يمكنك توليد المزيد وتطبيق أي اقتراح بنقرة.',
+      aiTypeLabel: 'نوع الاقتراح',
+      aiTypeAll: 'مزيج (الكل)',
+      aiTypeSummary: 'ملخص مهني',
+      aiTypeSkills: 'مهارات',
+      aiTypeBullets: 'نقاط خبرة/إنجازات',
+      aiTypeRoles: 'مهام ومسؤوليات وظيفية',
+      aiTypeCourses: 'شهادات ودورات',
+      aiSuggestBtn: 'توليد اقتراحات',
+      aiMoreBtn: 'اقتراحات أخرى',
+      aiClearBtn: 'مسح',
       aiNoData: 'أضف المسمى الوظيفي أو بعض المهارات أولًا للحصول على اقتراحات أدق.',
       aiApplied: 'تم التطبيق.',
       aiSummary: 'ملخص مقترح',
@@ -260,9 +268,17 @@
       itemDesc: 'Description',
       addSectionItem: 'Add item',
       aiAssistantTitle: 'AI resume improvements',
-      aiAssistantHint: 'Suggests a professional summary, skills, experience bullets, and training courses based on your title and current data. Apply suggestions with one click.',
-      aiSuggestBtn: 'Suggest improvements',
-      aiClearBtn: 'Clear suggestions',
+      aiAssistantHint: 'Choose a suggestion type and generate multiple options (summary, skills, tasks/experience, courses...). Generate more and apply any suggestion with one click.',
+      aiTypeLabel: 'Suggestion type',
+      aiTypeAll: 'Mix (all)',
+      aiTypeSummary: 'Professional summary',
+      aiTypeSkills: 'Skills',
+      aiTypeBullets: 'Experience bullets',
+      aiTypeRoles: 'Job responsibilities',
+      aiTypeCourses: 'Certifications & courses',
+      aiSuggestBtn: 'Generate suggestions',
+      aiMoreBtn: 'More suggestions',
+      aiClearBtn: 'Clear',
       aiNoData: 'Add a job title or some skills first for better suggestions.',
       aiApplied: 'Applied.',
       aiSummary: 'Suggested summary',
@@ -1051,6 +1067,8 @@
   }
 
   // ---------- AI SUGGESTIONS ----------
+  let aiSeed = 0;
+
   function detectRoleKey() {
     const text = [
       state.personal.title, state.personal.summary,
@@ -1058,171 +1076,470 @@
       ...state.experience.map(e => `${e.role} ${e.desc}`)
     ].join(' ').toLowerCase();
     const has = (...words) => words.some(w => text.includes(w));
-    if (has('software','developer','programmer','مهندس برمجيات','مطور','برمجة','frontend','backend','full stack','ويب')) return 'software';
-    if (has('accountant','accounting','finance','محاسب','محاسبة','مالية')) return 'accounting';
-    if (has('marketing','marketer','seo','تسويق','مسوق')) return 'marketing';
+    if (has('software','developer','programmer','مهندس برمجيات','مطور','برمجة','frontend','backend','full stack','ويب','data','ai')) return 'software';
+    if (has('accountant','accounting','finance','محاسب','محاسبة','مالية','audit')) return 'accounting';
+    if (has('marketing','marketer','seo','تسويق','مسوق','social media','content')) return 'marketing';
     if (has('designer','ui','ux','graphic','مصمم','تصميم')) return 'design';
-    if (has('project manager','pmp','مدير مشاريع','إدارة مشاريع')) return 'pm';
-    if (has('sales','مبيعات','مندوب')) return 'sales';
-    if (has('teacher','instructor','معلم','مدرس','تدريس')) return 'teacher';
+    if (has('project manager','pmp','مدير مشاريع','إدارة مشاريع','product manager')) return 'pm';
+    if (has('sales','مبيعات','مندوب','business development')) return 'sales';
+    if (has('teacher','instructor','معلم','مدرس','تدريس','trainer')) return 'teacher';
+    if (has('customer','support','خدمة عملاء','دعم')) return 'support';
     return 'general';
   }
 
+  function rotate(arr, n) {
+    if (!arr.length) return [];
+    const off = ((n % arr.length) + arr.length) % arr.length;
+    return arr.slice(off).concat(arr.slice(0, off));
+  }
+  function pickN(arr, n, seed) { return rotate(arr, seed).slice(0, Math.min(n, arr.length)); }
+
   const AI_LIBRARY = {
     software: {
-      summary: {
-        ar: 'محترف في مجال التقنية بخبرة في تطوير الحلول البرمجية وتحسين الأداء وتجربة المستخدم. أعمل على تحويل المتطلبات إلى منتجات عملية عالية الجودة، مع اهتمام بالتفاصيل والعمل ضمن فرق متعددة التخصصات لتحقيق أهداف العمل.',
-        en: 'Technology professional with experience building software solutions, improving performance, and enhancing user experience. Skilled at turning requirements into high-quality products and collaborating with cross-functional teams to deliver business goals.'
+      summaries: {
+        ar: [
+          'محترف تقني بخبرة في تطوير حلول برمجية قابلة للتوسع وتحسين الأداء وتجربة المستخدم. أحول المتطلبات إلى منتجات عملية عالية الجودة ضمن فرق متعددة التخصصات.',
+          'مطور برمجيات شغوف ببناء تطبيقات موثوقة وسهلة الاستخدام. أركز على كتابة كود نظيف، حل المشكلات، وتسليم ميزات ذات أثر واضح على المستخدم والعمل.',
+          'مهندس برمجيات أمتلك خبرة في تصميم وتطوير الأنظمة وتحسينها. أجيد العمل بمنهجيات Agile والتعاون مع الفرق لتسليم حلول تقنية تدعم أهداف الشركة.'
+        ],
+        en: [
+          'Technology professional experienced in building scalable software solutions, improving performance, and enhancing user experience. I turn requirements into high-quality products within cross-functional teams.',
+          'Software developer passionate about building reliable, user-friendly applications. Focused on clean code, problem-solving, and shipping features with clear business impact.',
+          'Software engineer with experience designing, developing, and optimizing systems. Comfortable with Agile collaboration and delivering technical solutions that support company goals.'
+        ]
       },
-      skills: ['JavaScript','TypeScript','React','Node.js','REST APIs','SQL','Git','Problem Solving','Agile'],
+      skills: ['JavaScript','TypeScript','React','Node.js','REST APIs','SQL','Git','Docker','CI/CD','Problem Solving','Agile/Scrum','Unit Testing','System Design','HTML/CSS'],
       bullets: {
-        ar: ['طوّرت ميزات جديدة حسّنت تجربة المستخدم ورفعت كفاءة الاستخدام.', 'حسّنت الأداء وقُلّلت زمن الاستجابة من خلال تحسين الكود والبنية.', 'تعاونت مع فريق متعدد التخصصات لتسليم المهام ضمن الوقت المحدد.'],
-        en: ['Developed new features that improved user experience and product efficiency.', 'Optimized performance and reduced response time through code and architecture improvements.', 'Collaborated with a cross-functional team to deliver tasks on schedule.']
+        ar: [
+          'طوّرت ميزات جديدة حسّنت تجربة المستخدم ورفعت كفاءة المنتج.',
+          'حسّنت الأداء وقُلّلت زمن التحميل من خلال تحسين الكود والبنية.',
+          'تعاونت مع فرق التصميم والمنتج لتسليم متطلبات دقيقة ضمن الجدول.',
+          'كتبت اختبارات وأصلحت أعطالًا حرجة لرفع استقرار النظام.',
+          'وثّقت الواجهات البرمجية وسهّلت صيانة المشروع على الفريق.'
+        ],
+        en: [
+          'Developed new features that improved user experience and product efficiency.',
+          'Optimized performance and reduced load time through code and architecture improvements.',
+          'Collaborated with design and product teams to deliver requirements on schedule.',
+          'Wrote tests and fixed critical issues to improve system stability.',
+          'Documented APIs and made the codebase easier for the team to maintain.'
+        ]
       },
-      courses: ['AWS Cloud Practitioner','Google Project Management','Meta Front-End Developer','Clean Code / Software Architecture']
+      roles: {
+        ar: [
+          'تحليل المتطلبات وتحويلها إلى حلول تقنية قابلة للتنفيذ.',
+          'تطوير وصيانة تطبيقات الويب/الأنظمة الخلفية.',
+          'مراجعة الكود والمشاركة في تحسين الجودة والمعايير.',
+          'متابعة الأخطاء وإصلاحها وتحسين الأداء.'
+        ],
+        en: [
+          'Analyze requirements and translate them into practical technical solutions.',
+          'Develop and maintain web applications and backend systems.',
+          'Participate in code reviews and improve quality standards.',
+          'Troubleshoot issues, fix bugs, and optimize performance.'
+        ]
+      },
+      courses: ['AWS Cloud Practitioner','Google Project Management','Meta Front-End Developer','Clean Code / Software Architecture','Docker & Kubernetes Basics','SQL & Data Fundamentals']
     },
     accounting: {
-      summary: {
-        ar: 'محاسب دقيق ومنظم بخبرة في إعداد التقارير المالية ومتابعة الحسابات والالتزام بالسياسات المحاسبية. أمتلك قدرة على تحليل البيانات المالية ودعم اتخاذ القرار وتحسين دقة السجلات.',
-        en: 'Detail-oriented accounting professional experienced in financial reporting, account reconciliation, and compliance. Strong ability to analyze financial data, support decision-making, and improve record accuracy.'
+      summaries: {
+        ar: [
+          'محاسب دقيق ومنظم بخبرة في إعداد التقارير المالية ومتابعة الحسابات والالتزام بالسياسات. أدعم اتخاذ القرار عبر تحليل البيانات وتحسين دقة السجلات.',
+          'متخصص محاسبة يتمتع بخبرة في القيود اليومية، التسويات، وإعداد التقارير. أحرص على الدقة والالتزام بالمواعيد وتحسين الإجراءات المالية.',
+          'محاسب بخبرة في إدارة الحسابات والمصروفات والفواتير. أعمل على تنظيم السجلات المالية وتقليل الأخطاء ودعم كفاءة التدفق النقدي.'
+        ],
+        en: [
+          'Detail-oriented accounting professional experienced in financial reporting, account tracking, and compliance. I support decision-making through accurate analysis and records.',
+          'Accounting specialist with experience in journal entries, reconciliations, and reporting. Focused on accuracy, deadlines, and improving financial processes.',
+          'Accountant experienced in accounts, expenses, and invoicing. I organize financial records, reduce errors, and support healthy cash flow.'
+        ]
       },
-      skills: ['Financial Reporting','Excel','Budgeting','Accounts Payable/Receivable','Reconciliation','VAT','ERP'],
+      skills: ['Financial Reporting','Excel','Budgeting','Accounts Payable/Receivable','Reconciliation','VAT/ZATCA','ERP (SAP/Oracle)','Cost Control','Attention to Detail'],
       bullets: {
-        ar: ['أعددت تقارير مالية دورية ساعدت الإدارة على متابعة الأداء.', 'راجعت القيود والحسابات وقلّلت الأخطاء المحاسبية.', 'ساهمت في تنظيم عمليات الفوترة والتحصيل وتحسين التدفق النقدي.'],
-        en: ['Prepared periodic financial reports to support management performance tracking.', 'Reviewed entries and reconciliations, reducing accounting errors.', 'Streamlined invoicing and collection processes to improve cash flow.']
+        ar: [
+          'أعددت تقارير مالية دورية دعمت متابعة الأداء واتخاذ القرار.',
+          'راجعت القيود والتسويات وقلّلت الفروقات والأخطاء المحاسبية.',
+          'نظّمت عمليات الفوترة والتحصيل لتحسين التدفق النقدي.',
+          'تابعت المصروفات والميزانيات ورفعت دقة الالتزام المالي.',
+          'تعاونت مع المراجعين لتجهيز المستندات والبيانات المطلوبة.'
+        ],
+        en: [
+          'Prepared periodic financial reports to support performance tracking and decisions.',
+          'Reviewed entries and reconciliations, reducing discrepancies and errors.',
+          'Streamlined invoicing and collections to improve cash flow.',
+          'Monitored expenses and budgets to improve financial compliance.',
+          'Coordinated with auditors by preparing required documents and data.'
+        ]
       },
-      courses: ['IFRS Fundamentals','Excel for Accounting','VAT / ZATCA Compliance','SAP / ERP Accounting Basics']
+      roles: {
+        ar: ['إعداد القيود اليومية والتقارير المالية.', 'متابعة حسابات العملاء والموردين.', 'إجراء التسويات البنكية ومراجعة الفواتير.', 'دعم إعداد الميزانيات ومراقبة المصروفات.'],
+        en: ['Prepare journal entries and financial reports.', 'Manage customer and vendor accounts.', 'Perform bank reconciliations and review invoices.', 'Support budgeting and expense control.']
+      },
+      courses: ['IFRS Fundamentals','Excel for Accounting','VAT / ZATCA Compliance','SAP / ERP Accounting Basics','Financial Analysis Basics']
     },
     marketing: {
-      summary: {
-        ar: 'متخصص تسويق يركز على نمو العلامة التجارية وزيادة التفاعل والمبيعات من خلال حملات مدروسة وتحليل النتائج. أجيد صياغة الرسائل التسويقية والعمل على القنوات الرقمية لتحقيق أهداف measurable.',
-        en: 'Marketing professional focused on brand growth, engagement, and sales through data-informed campaigns. Skilled in messaging, digital channels, and performance analysis to achieve measurable goals.'
+      summaries: {
+        ar: [
+          'متخصص تسويق يركز على نمو العلامة التجارية وزيادة التفاعل من خلال حملات مدروسة وتحليل البيانات. أجيد صياغة الرسائل وتحسين أداء القنوات الرقمية.',
+          'مسوق رقمي بخبرة في إدارة المحتوى والحملات الإعلانية وقياس النتائج. أعمل على تحويل الأهداف التسويقية إلى خطط تنفيذية تحقق نتائج قابلة للقياس.',
+          'محترف تسويق يجمع بين الإبداع والتحليل. أبني حملات تستهدف الجمهور المناسب وتحسن معدل التحويل وتعزز حضور العلامة التجارية.'
+        ],
+        en: [
+          'Marketing professional focused on brand growth and engagement through data-informed campaigns. Skilled in messaging and optimizing digital channel performance.',
+          'Digital marketer experienced in content, campaigns, and performance measurement. I turn marketing goals into actionable plans with measurable results.',
+          'Marketing professional blending creativity and analysis. I build targeted campaigns that improve conversion and strengthen brand presence.'
+        ]
       },
-      skills: ['Digital Marketing','Social Media','SEO','Content Writing','Google Analytics','Campaign Management','Copywriting'],
+      skills: ['Digital Marketing','Social Media','SEO','Content Writing','Google Analytics','Meta Ads','Campaign Management','Copywriting','Email Marketing'],
       bullets: {
-        ar: ['خططت ونفذت حملات تسويقية ساهمت في زيادة التفاعل.', 'حللت أداء الحملات وحسّنت النتائج بناءً على البيانات.', 'أنشأت محتوى تسويقيًا متوافقًا مع هوية العلامة التجارية.'],
-        en: ['Planned and executed marketing campaigns that increased engagement.', 'Analyzed campaign performance and optimized results based on data.', 'Created brand-aligned marketing content across channels.']
+        ar: [
+          'خططت ونفذت حملات رقمية ساهمت في زيادة التفاعل والوصول.',
+          'حللت أداء الحملات وحسّنت النتائج بناءً على مؤشرات الأداء.',
+          'أنشأت محتوى متوافقًا مع هوية العلامة واستهدف الجمهور المناسب.',
+          'حسّنت ظهور المحتوى عبر SEO وأفضل ممارسات النشر.',
+          'نسّقت مع فريق التصميم لإنتاج مواد تسويقية فعالة.'
+        ],
+        en: [
+          'Planned and executed digital campaigns that increased engagement and reach.',
+          'Analyzed campaign performance and optimized based on KPIs.',
+          'Created brand-aligned content targeting the right audience.',
+          'Improved content visibility through SEO and publishing best practices.',
+          'Coordinated with design teams to produce effective marketing assets.'
+        ]
       },
-      courses: ['Google Digital Marketing','Meta Social Media Marketing','Google Analytics','SEO Fundamentals']
+      roles: {
+        ar: ['إدارة حسابات التواصل الاجتماعي وخطة المحتوى.', 'تشغيل الحملات الإعلانية ومتابعة أدائها.', 'تحليل النتائج وإعداد تقارير دورية.', 'تحسين محتوى الموقع والحملات وفق SEO.'],
+        en: ['Manage social media accounts and content plans.', 'Run ad campaigns and monitor performance.', 'Analyze results and prepare periodic reports.', 'Optimize website/campaign content for SEO.']
+      },
+      courses: ['Google Digital Marketing','Meta Social Media Marketing','Google Analytics 4','SEO Fundamentals','Content Marketing']
     },
     design: {
-      summary: {
-        ar: 'مصمم مبدع يهتم بتصميم تجارب وواجهات واضحة وجذابة تلبي احتياجات المستخدم وأهداف العمل. أمتلك خبرة في تحويل الأفكار إلى تصاميم عملية متناسقة.',
-        en: 'Creative designer focused on clear, engaging interfaces and user-centered experiences. Experienced in turning ideas into practical, consistent designs aligned with business goals.'
+      summaries: {
+        ar: [
+          'مصمم مبدع يركز على بناء تجارب وواجهات واضحة وجذابة. أحول الأفكار إلى تصاميم عملية متناسقة تدعم أهداف المستخدم والعمل.',
+          'مصمم UI/UX يهتم بتفاصيل التجربة وسهولة الاستخدام. أعمل على النماذج الأولية والتصميم البصري وصولًا إلى منتج متكامل.',
+          'مصمم جرافيك/واجهات بخبرة في إنتاج مواد بصرية متسقة. أجمع بين الحس الجمالي وفهم احتياجات الجمهور.'
+        ],
+        en: [
+          'Creative designer focused on clear, engaging interfaces and experiences. I turn ideas into practical, consistent designs that support user and business goals.',
+          'UI/UX designer with strong attention to usability and detail. I work from prototypes to polished visuals for cohesive products.',
+          'Graphic/UI designer experienced in producing consistent visual assets, balancing aesthetics with audience needs.'
+        ]
       },
-      skills: ['UI/UX','Figma','Adobe Photoshop','Illustrator','Prototyping','Design Systems','User Research'],
+      skills: ['UI/UX','Figma','Adobe Photoshop','Illustrator','Prototyping','Wireframing','Design Systems','User Research','Branding'],
       bullets: {
-        ar: ['صممت واجهات مستخدم حسّنت وضوح التجربة وسهولة الاستخدام.', 'أنشأت نماذج أولية وشاركت في اختبار الأفكار قبل التنفيذ.', 'حافظت على اتساق الهوية البصرية عبر المواد والتصاميم.'],
-        en: ['Designed user interfaces that improved clarity and usability.', 'Built prototypes and supported idea validation before implementation.', 'Maintained visual consistency across brand materials and product designs.']
+        ar: [
+          'صممت واجهات حسّنت وضوح التجربة وسهولة الاستخدام.',
+          'أنشأت نماذج أولية واختبرت الأفكار قبل التطوير.',
+          'طورت هوية بصرية متسقة عبر المنصات والمواد.',
+          'تعاونت مع المطورين لضمان تنفيذ التصميم بدقة.',
+          'حسّنت تصاميم قائمة بناءً على ملاحظات المستخدمين.'
+        ],
+        en: [
+          'Designed interfaces that improved clarity and usability.',
+          'Built prototypes and validated ideas before development.',
+          'Developed consistent visual identity across platforms and assets.',
+          'Collaborated with developers to ensure accurate implementation.',
+          'Improved existing designs based on user feedback.'
+        ]
       },
-      courses: ['Google UX Design','Figma UI Design','Design Systems','Adobe Creative Skills']
+      roles: {
+        ar: ['تصميم واجهات المستخدم والنماذج الأولية.', 'إعداد أنظمة التصميم والمكونات.', 'التعاون مع فرق المنتج والتطوير.', 'تنفيذ مواد بصرية للعلامة التجارية.'],
+        en: ['Design user interfaces and prototypes.', 'Create design systems and components.', 'Collaborate with product and engineering teams.', 'Produce brand and marketing visual assets.']
+      },
+      courses: ['Google UX Design','Figma UI Design','Design Systems','Adobe Creative Skills','Brand Identity Basics']
     },
     pm: {
-      summary: {
-        ar: 'مدير مشاريع قادر على التخطيط والتنفيذ والمتابعة لضمان تسليم المشاريع ضمن النطاق والوقت والجودة المطلوبة. أمتلك مهارة في تنسيق الفرق وإدارة المخاطر والتواصل مع أصحاب المصلحة.',
-        en: 'Project manager skilled in planning, execution, and delivery within scope, time, and quality targets. Strong at team coordination, risk management, and stakeholder communication.'
+      summaries: {
+        ar: [
+          'مدير مشاريع قادر على التخطيط والتنفيذ والمتابعة لضمان التسليم ضمن النطاق والوقت والجودة. أجيد تنسيق الفرق وإدارة المخاطر والتواصل مع أصحاب المصلحة.',
+          'قائد مشاريع يركز على تحقيق الأهداف عبر تنظيم العمل ومتابعة الأداء. أمتلك خبرة في إدارة الموارد والجداول والتقارير.',
+          'محترف إدارة مشاريع يجمع بين التخطيط العملي وحل المشكلات. أضمن وضوح المهام والتقدم المستمر نحو تسليم ناجح.'
+        ],
+        en: [
+          'Project manager skilled in planning, execution, and delivery within scope, time, and quality. Strong at coordination, risk management, and stakeholder communication.',
+          'Project lead focused on achieving goals through structured work and performance tracking. Experienced in schedules, resources, and reporting.',
+          'Project management professional combining practical planning and problem-solving to ensure clear tasks and successful delivery.'
+        ]
       },
-      skills: ['Project Planning','Stakeholder Management','Risk Management','Agile/Scrum','Budget Tracking','Reporting','Jira'],
+      skills: ['Project Planning','Stakeholder Management','Risk Management','Agile/Scrum','Budget Tracking','Reporting','Jira','MS Project','Leadership'],
       bullets: {
-        ar: ['أدرت مشاريع متعددة وضمنّت التسليم وفق الجدول الزمني.', 'نسّقت بين الفرق وأصحاب المصلحة لتقليل العوائق.', 'تابعت المخاطر والميزانية وقدمت تقارير حالة واضحة.'],
-        en: ['Managed multiple projects and ensured on-time delivery.', 'Coordinated teams and stakeholders to remove blockers.', 'Tracked risks and budgets and delivered clear status reporting.']
+        ar: [
+          'أدرت مشاريع متعددة وضمنّت التسليم في الوقت المحدد.',
+          'نسّقت بين الفرق وأصحاب المصلحة لإزالة العوائق.',
+          'تابعت الميزانية والمخاطر وقدمت تقارير حالة واضحة.',
+          'حسّنت سير العمل ورفعت كفاءة تنفيذ المهام.',
+          'حددت نطاق العمل والمتطلبات وضمنّت وضوح التوقعات.'
+        ],
+        en: [
+          'Managed multiple projects and ensured on-time delivery.',
+          'Coordinated teams and stakeholders to remove blockers.',
+          'Tracked budgets and risks and delivered clear status reports.',
+          'Improved workflows and increased execution efficiency.',
+          'Defined scope and requirements to align expectations.'
+        ]
       },
-      courses: ['PMP / CAPM Prep','Google Project Management','Agile Scrum Master','Risk Management Fundamentals']
+      roles: {
+        ar: ['إعداد خطة المشروع والجدول الزمني.', 'متابعة التنفيذ وإدارة المخاطر.', 'التواصل مع أصحاب المصلحة ورفع التقارير.', 'تنسيق الموارد وضمان جودة التسليم.'],
+        en: ['Create project plans and schedules.', 'Track execution and manage risks.', 'Communicate with stakeholders and report status.', 'Coordinate resources and ensure delivery quality.']
+      },
+      courses: ['PMP / CAPM Prep','Google Project Management','Agile Scrum Master','Risk Management Fundamentals','Stakeholder Communication']
     },
     sales: {
-      summary: {
-        ar: 'متخصص مبيعات يركز على بناء علاقات قوية مع العملاء وتحقيق الأهداف البيعية. أجيد فهم احتياج العميل وتقديم حلول مناسبة ترفع رضا العميل والإيرادات.',
-        en: 'Sales professional focused on building strong client relationships and achieving revenue targets. Skilled at understanding customer needs and presenting solutions that improve satisfaction and sales.'
+      summaries: {
+        ar: [
+          'متخصص مبيعات يركز على بناء علاقات قوية مع العملاء وتحقيق الأهداف. أجيد فهم احتياجات العميل وتقديم حلول مناسبة ترفع الإيرادات.',
+          'مندوب/مسؤول مبيعات بخبرة في متابعة العملاء المحتملين وإغلاق الصفقات. أعمل بأسلوب استشاري يعزز الثقة والاحتفاظ بالعملاء.',
+          'محترف تطوير أعمال ومبيعات يتمتع بمهارة التفاوض والعرض. أسعى لخلق فرص نمو مستدامة للشركة.'
+        ],
+        en: [
+          'Sales professional focused on building strong client relationships and achieving targets. Skilled at understanding needs and offering solutions that grow revenue.',
+          'Sales representative experienced in lead follow-up and closing deals. I use a consultative approach that builds trust and retention.',
+          'Sales/business development professional with negotiation and presentation skills, focused on sustainable growth opportunities.'
+        ]
       },
-      skills: ['Sales Negotiation','CRM','Lead Generation','Customer Relationship','Presentation','Closing'],
+      skills: ['Sales Negotiation','CRM','Lead Generation','Customer Relationship','Presentation','Closing','Market Research','Communication'],
       bullets: {
-        ar: ['حققت أهدافًا بيعية من خلال متابعة العملاء المحتملين.', 'قدمت عروضًا مخصصة بناءً على احتياج العميل.', 'حافظت على علاقات طويلة المدى مع العملاء لزيادة الاحتفاظ.'],
-        en: ['Achieved sales targets through consistent lead follow-up.', 'Delivered tailored offers based on customer needs.', 'Built long-term client relationships to improve retention.']
+        ar: [
+          'حققت أهدافًا بيعية عبر متابعة منظمة للعملاء المحتملين.',
+          'قدمت عروضًا مخصصة رفعت معدل الإغلاق ورضا العملاء.',
+          'بنيت علاقات طويلة المدى ساهمت في تكرار الأعمال.',
+          'حللت احتياجات العملاء واقترحت حلولًا مناسبة.',
+          'حدثت بيانات CRM لضمان متابعة دقيقة للفرص.'
+        ],
+        en: [
+          'Achieved sales targets through structured lead follow-up.',
+          'Delivered tailored proposals that improved close rate and satisfaction.',
+          'Built long-term relationships that increased repeat business.',
+          'Analyzed customer needs and recommended suitable solutions.',
+          'Maintained CRM data to ensure accurate opportunity tracking.'
+        ]
       },
-      courses: ['Sales Negotiation','CRM Fundamentals','Customer Success Basics','Business Communication']
+      roles: {
+        ar: ['البحث عن عملاء محتملين والتواصل معهم.', 'تقديم العروض والتفاوض وإغلاق الصفقات.', 'متابعة العملاء بعد البيع.', 'إعداد تقارير المبيعات والأهداف.'],
+        en: ['Prospect and contact potential clients.', 'Present offers, negotiate, and close deals.', 'Follow up with clients after sales.', 'Prepare sales reports and track targets.']
+      },
+      courses: ['Sales Negotiation','CRM Fundamentals','Customer Success Basics','Business Communication','B2B Sales Skills']
     },
     teacher: {
-      summary: {
-        ar: 'معلم ملتزم بتقديم تجربة تعليمية واضحة ومحفزة، مع القدرة على تبسيط المفاهيم ومتابعة تقدم المتعلمين. أحرص على تهيئة بيئة تعليمية إيجابية وداعمة.',
-        en: 'Dedicated educator committed to clear, engaging learning experiences. Skilled at simplifying concepts, tracking learner progress, and creating a positive learning environment.'
+      summaries: {
+        ar: [
+          'معلم ملتزم بتقديم تجربة تعليمية واضحة ومحفزة، مع قدرة على تبسيط المفاهيم ومتابعة تقدم المتعلمين وتهيئة بيئة إيجابية.',
+          'مدرس شغوف بالتعليم وتطوير مهارات الطلاب. أستخدم أساليب تعليمية متنوعة تناسب مستويات مختلفة وتحقق نتائج ملموسة.',
+          'مختص تعليمي يركز على بناء فهم عميق لدى الطلاب من خلال التخطيط الجيد والتقييم المستمر والدعم الفردي.'
+        ],
+        en: [
+          'Dedicated educator committed to clear, engaging learning experiences. Skilled at simplifying concepts, tracking progress, and creating a positive environment.',
+          'Passionate teacher focused on student growth. I use varied teaching methods for different levels to achieve measurable outcomes.',
+          'Education professional focused on deep understanding through strong planning, continuous assessment, and individual support.'
+        ]
       },
-      skills: ['Lesson Planning','Classroom Management','Communication','Assessment','Curriculum Support','Educational Technology'],
+      skills: ['Lesson Planning','Classroom Management','Communication','Assessment','Curriculum Support','Educational Technology','Student Mentoring'],
       bullets: {
-        ar: ['خططت دروسًا تفاعلية ساعدت على تحسين فهم الطلاب.', 'قيّمت أداء الطلاب ووفرت تغذية راجعة داعمة.', 'استخدمت أدوات تعليمية رقمية لتعزيز التفاعل.'],
-        en: ['Planned interactive lessons that improved student understanding.', 'Assessed student performance and provided supportive feedback.', 'Used digital learning tools to increase engagement.']
+        ar: [
+          'خططت دروسًا تفاعلية حسّنت فهم الطلاب ومشاركتهم.',
+          'قيّمت الأداء وقدمت تغذية راجعة داعمة للتحسن.',
+          'استخدمت أدوات تعليمية رقمية لتعزيز التفاعل.',
+          'تابعت حالات الطلاب ووضعت خطط دعم مناسبة.',
+          'ساهمت في تهيئة بيئة صفية إيجابية ومنظمة.'
+        ],
+        en: [
+          'Planned interactive lessons that improved understanding and participation.',
+          'Assessed performance and provided supportive feedback.',
+          'Used digital learning tools to increase engagement.',
+          'Monitored student progress and created support plans.',
+          'Contributed to a positive and organized classroom environment.'
+        ]
       },
-      courses: ['Classroom Management','Instructional Design Basics','Google for Education','Assessment Strategies']
+      roles: {
+        ar: ['إعداد الخطط الدراسية والمواد التعليمية.', 'شرح الدروس وتقييم الطلاب.', 'متابعة تقدم الطلاب والتواصل مع أولياء الأمور.', 'تطوير الأنشطة التعليمية.'],
+        en: ['Prepare lesson plans and learning materials.', 'Teach lessons and assess students.', 'Track progress and communicate with parents.', 'Develop engaging learning activities.']
+      },
+      courses: ['Classroom Management','Instructional Design Basics','Google for Education','Assessment Strategies','Student Engagement']
+    },
+    support: {
+      summaries: {
+        ar: [
+          'متخصص خدمة عملاء أركز على تقديم تجربة إيجابية وسريعة للعملاء. أجيد التعامل مع الاستفسارات وحل المشكلات باحترافية وتعاطف.',
+          'ممثل دعم عملاء بخبرة في الاستجابة للاستفسارات ومتابعة الحالات حتى الإغلاق. أحرص على رضا العميل وتحسين جودة الخدمة.',
+          'محترف دعم يتمتع بمهارات تواصل قوية وقدرة على التعامل مع الضغط. أسعى لحل المشكلات من أول مرة ورفع رضا العملاء.'
+        ],
+        en: [
+          'Customer service professional focused on fast, positive customer experiences. Skilled at handling inquiries and resolving issues with professionalism and empathy.',
+          'Customer support representative experienced in responding to inquiries and following cases to closure. Committed to satisfaction and service quality.',
+          'Support professional with strong communication skills and calm under pressure, focused on first-contact resolution and customer satisfaction.'
+        ]
+      },
+      skills: ['Customer Support','Communication','CRM','Problem Solving','Ticketing Systems','Conflict Resolution','Time Management'],
+      bullets: {
+        ar: [
+          'تعاملت مع استفسارات العملاء ووفرت حلولًا سريعة وفعالة.',
+          'تابعت الحالات حتى الإغلاق ورفعت مستوى رضا العملاء.',
+          'وثّقت البلاغات بدقة وساهمت في تحسين إجراءات الدعم.',
+          'تعاملت مع الشكاوى بهدوء واحترافية.',
+          'تعاونت مع الفرق الداخلية لتسريع حل المشكلات.'
+        ],
+        en: [
+          'Handled customer inquiries and provided fast, effective solutions.',
+          'Followed cases to closure and improved customer satisfaction.',
+          'Documented tickets accurately and helped improve support processes.',
+          'Handled complaints calmly and professionally.',
+          'Collaborated with internal teams to speed up issue resolution.'
+        ]
+      },
+      roles: {
+        ar: ['الرد على استفسارات العملاء عبر القنوات المختلفة.', 'تسجيل الحالات ومتابعتها.', 'حل المشكلات وتصعيدها عند الحاجة.', 'جمع ملاحظات العملاء وتحسين التجربة.'],
+        en: ['Respond to customer inquiries across channels.', 'Log and track support cases.', 'Resolve issues and escalate when needed.', 'Collect feedback and improve customer experience.']
+      },
+      courses: ['Customer Service Excellence','Communication Skills','CRM Basics','Conflict Resolution','Time Management']
     },
     general: {
-      summary: {
-        ar: 'محترف طموح يتمتع بقدرة على التعلم السريع والعمل ضمن فريق لتحقيق أهداف المؤسسة. أركز على تطوير مهاراتي وتقديم نتائج عملية عالية الجودة مع الالتزام والانضباط.',
-        en: 'Motivated professional with strong learning ability and teamwork skills. Focused on delivering practical, high-quality results while continuously developing my capabilities.'
+      summaries: {
+        ar: [
+          'محترف طموح يتمتع بقدرة على التعلم السريع والعمل ضمن فريق لتحقيق أهداف المؤسسة. أركز على تقديم نتائج عملية عالية الجودة مع الالتزام.',
+          'موظف ملتزم يمتلك مهارات تنظيم وتواصل جيدة. أسعى لتطوير خبراتي والمساهمة في تحسين سير العمل وتحقيق نتائج ملموسة.',
+          'محترف مرن قادر على التعامل مع مهام متعددة بكفاءة. أحرص على التطوير المستمر وتقديم قيمة حقيقية لفريق العمل.'
+        ],
+        en: [
+          'Motivated professional with strong learning ability and teamwork skills. Focused on delivering practical, high-quality results with commitment.',
+          'Dedicated professional with solid organization and communication skills. Seeking to grow experience and contribute to better workflows and outcomes.',
+          'Adaptable professional able to handle multiple tasks efficiently, committed to continuous improvement and adding real value to the team.'
+        ]
       },
-      skills: ['Communication','Teamwork','Time Management','Problem Solving','Microsoft Office','Adaptability'],
+      skills: ['Communication','Teamwork','Time Management','Problem Solving','Microsoft Office','Adaptability','Organization','Attention to Detail'],
       bullets: {
-        ar: ['ساهمت في تنفيذ المهام اليومية بكفاءة وجودة عالية.', 'تعاونت مع الفريق لتحقيق الأهداف المطلوبة في الوقت المحدد.', 'طورت أساليب العمل لتحسين الإنتاجية وتقليل الأخطاء.'],
-        en: ['Contributed to daily tasks with efficiency and high quality.', 'Collaborated with the team to meet goals on time.', 'Improved work processes to increase productivity and reduce errors.']
+        ar: [
+          'ساهمت في تنفيذ المهام اليومية بكفاءة وجودة عالية.',
+          'تعاونت مع الفريق لتحقيق الأهداف ضمن الوقت المحدد.',
+          'حسّنت أساليب العمل لرفع الإنتاجية وتقليل الأخطاء.',
+          'تعاملت مع مهام متعددة مع الالتزام بالأولويات.',
+          'قدمت دعمًا مستمرًا لزملاء العمل وتحسين بيئة العمل.'
+        ],
+        en: [
+          'Contributed to daily tasks with efficiency and high quality.',
+          'Collaborated with the team to meet goals on time.',
+          'Improved work methods to increase productivity and reduce errors.',
+          'Handled multiple tasks while respecting priorities.',
+          'Provided consistent support to teammates and improved workflow.'
+        ]
       },
-      courses: ['Communication Skills','Time Management','Excel Basics','Customer Service / Professional Skills']
+      roles: {
+        ar: ['تنفيذ المهام الموكلة وفق الأولويات.', 'التنسيق مع أعضاء الفريق.', 'متابعة التقارير والملفات اللازمة.', 'المساهمة في تحسين إجراءات العمل.'],
+        en: ['Execute assigned tasks according to priorities.', 'Coordinate with team members.', 'Track required reports and files.', 'Contribute to improving work processes.']
+      },
+      courses: ['Communication Skills','Time Management','Excel Basics','Problem Solving','Professional Workplace Skills']
     }
   };
 
-  function generateAiSuggestions() {
+  function buildSuggestions(type, seed) {
     const key = detectRoleKey();
     const lib = AI_LIBRARY[key] || AI_LIBRARY.general;
     const lang = state.settings.cvLang === 'en' ? 'en' : 'ar';
     const title = (state.personal.title || '').trim();
-    const hasData = title || state.skills.length || state.experience.length || state.personal.summary;
-    const summary = lib.summary[lang] + (title ? (lang === 'ar' ? ` أستهدف فرص ${title} حيث يمكنني إضافة قيمة واضحة.` : ` Seeking opportunities as ${title} where I can add clear value.`) : '');
-    const skillSuggestions = lib.skills.filter(s => !state.skills.some(x => x.name.toLowerCase() === s.toLowerCase())).slice(0, 8);
-    const bullets = lib.bullets[lang];
-    const courses = lib.courses;
-    const roles = bullets; // reuse as role/responsibility suggestions
+    const out = [];
 
+    const makeSummary = (text) => {
+      const tail = title ? (lang === 'ar' ? ` أستهدف فرص ${title} حيث يمكنني إضافة قيمة واضحة.` : ` Seeking opportunities as ${title} where I can add clear value.`) : '';
+      return text + tail;
+    };
+
+    if (type === 'all' || type === 'summary') {
+      const summaries = pickN(lib.summaries[lang], type === 'summary' ? 3 : 2, seed);
+      summaries.forEach((txt, i) => out.push({ kind:'summary', title: t('aiSummary') + (summaries.length>1 ? ` ${i+1}` : ''), text: makeSummary(txt) }));
+    }
+
+    if (type === 'all' || type === 'skills') {
+      const available = lib.skills.filter(s => !state.skills.some(x => x.name.toLowerCase() === s.toLowerCase()));
+      const pool = available.length ? available : lib.skills;
+      const groups = type === 'skills' ? [pickN(pool, 8, seed), pickN(pool, 8, seed+3), pickN(pool, 8, seed+5)] : [pickN(pool, 8, seed)];
+      const seen = new Set();
+      groups.forEach((g, i) => {
+        const uniq = g.filter(x => !seen.has(x.toLowerCase()));
+        uniq.forEach(x=>seen.add(x.toLowerCase()));
+        if (uniq.length) out.push({ kind:'skills', title: t('aiSkills') + (groups.length>1 ? ` ${i+1}` : ''), items: uniq });
+      });
+    }
+
+    if (type === 'all' || type === 'bullets') {
+      const groups = [pickN(lib.bullets[lang], 3, seed), pickN(lib.bullets[lang], 3, seed+2)];
+      groups.slice(0, type === 'bullets' ? 3 : 2).forEach((g,i)=> out.push({ kind:'bullets', title: t('aiBullets') + (type==='bullets'?` ${i+1}`:''), items: g }));
+    }
+
+    if (type === 'all' || type === 'roles') {
+      const groups = [pickN(lib.roles[lang], 4, seed), pickN(lib.roles[lang], 4, seed+2)];
+      groups.slice(0, type === 'roles' ? 2 : 1).forEach((g,i)=> out.push({ kind:'roles', title: t('aiRoles') + (type==='roles'?` ${i+1}`:''), items: g }));
+    }
+
+    if (type === 'all' || type === 'courses') {
+      const groups = [pickN(lib.courses, 4, seed), pickN(lib.courses, 4, seed+3)];
+      groups.slice(0, type === 'courses' ? 2 : 1).forEach((g,i)=> out.push({ kind:'courses', title: t('aiCourses') + (type==='courses'?` ${i+1}`:''), items: g }));
+    }
+
+    return out;
+  }
+
+  function renderAiSuggestions() {
+    const type = document.getElementById('aiSuggestType')?.value || 'all';
+    const lang = state.settings.cvLang === 'en' ? 'en' : 'ar';
+    const title = (state.personal.title || '').trim();
+    const hasData = title || state.skills.length || state.experience.length || state.personal.summary;
+    const suggestions = buildSuggestions(type, aiSeed);
     const box = document.getElementById('aiSuggestions');
+
     box.innerHTML = `
       ${!hasData ? `<div class="ai-muted">${esc(t('aiNoData'))}</div>` : ''}
-      <div class="ai-card">
-        <div class="ai-card-head"><div class="ai-card-title">${esc(t('aiSummary'))}</div></div>
-        <div class="ai-card-body">${esc(summary)}</div>
-        <div class="ai-card-actions"><button class="ai-mini-btn" id="aiApplySummary" type="button">${esc(t('apply'))}</button></div>
-      </div>
-      <div class="ai-card">
-        <div class="ai-card-head"><div class="ai-card-title">${esc(t('aiSkills'))}</div></div>
-        <div class="ai-card-body"><div class="ai-chip-list">${skillSuggestions.map(s=>`<span class="ai-chip">${esc(s)}</span>`).join('') || `<span class="ai-muted">${lang==='ar'?'لا توجد مهارات جديدة مقترحة.':'No new skill suggestions.'}</span>`}</div></div>
-        <div class="ai-card-actions"><button class="ai-mini-btn" id="aiApplySkills" type="button">${esc(t('add'))}</button></div>
-      </div>
-      <div class="ai-card">
-        <div class="ai-card-head"><div class="ai-card-title">${esc(t('aiBullets'))}</div></div>
-        <div class="ai-card-body"><ul>${bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
-        <div class="ai-card-actions"><button class="ai-mini-btn" id="aiApplyBullets" type="button">${esc(t('apply'))}</button></div>
-      </div>
-      <div class="ai-card">
-        <div class="ai-card-head"><div class="ai-card-title">${esc(t('aiCourses'))}</div></div>
-        <div class="ai-card-body"><ul>${courses.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
-        <div class="ai-card-actions"><button class="ai-mini-btn" id="aiApplyCourses" type="button">${esc(t('add'))}</button></div>
-      </div>
+      ${suggestions.map((sug, idx) => {
+        const body = sug.kind === 'summary'
+          ? `<div class="ai-card-body">${esc(sug.text)}</div>`
+          : (sug.kind === 'skills'
+            ? `<div class="ai-card-body"><div class="ai-chip-list">${sug.items.map(s=>`<span class="ai-chip">${esc(s)}</span>`).join('')}</div></div>`
+            : `<div class="ai-card-body"><ul>${sug.items.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`);
+        const actionLabel = (sug.kind === 'skills' || sug.kind === 'courses') ? t('add') : t('apply');
+        return `
+        <div class="ai-card">
+          <div class="ai-card-head"><div class="ai-card-title">${esc(sug.title)}</div><span class="ai-muted">${esc(sug.kind)}</span></div>
+          ${body}
+          <div class="ai-card-actions"><button class="ai-mini-btn" data-ai-apply="${idx}" type="button">${esc(actionLabel)}</button></div>
+        </div>`;
+      }).join('')}
     `;
 
-    document.getElementById('aiApplySummary').onclick = () => {
-      state.personal.summary = summary;
+    box.querySelectorAll('[data-ai-apply]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sug = suggestions[Number(btn.getAttribute('data-ai-apply'))];
+        if (!sug) return;
+        applyAiSuggestion(sug);
+        btn.textContent = t('aiApplied');
+        btn.disabled = true;
+      });
+    });
+  }
+
+  function applyAiSuggestion(sug) {
+    const lang = state.settings.cvLang === 'en' ? 'en' : 'ar';
+    const title = (state.personal.title || '').trim();
+    if (sug.kind === 'summary') {
+      state.personal.summary = sug.text;
       bindPersonalInputs(); persist(); renderCV();
-    };
-    document.getElementById('aiApplySkills').onclick = () => {
-      skillSuggestions.forEach(name => {
+      return;
+    }
+    if (sug.kind === 'skills') {
+      sug.items.forEach(name => {
         if (!state.skills.some(x => x.name.toLowerCase() === name.toLowerCase())) state.skills.push({ id: uid(), name, level: 75 });
       });
       renderSkills(); persist(); renderCV();
-    };
-    document.getElementById('aiApplyBullets').onclick = () => {
+      return;
+    }
+    if (sug.kind === 'bullets' || sug.kind === 'roles') {
       if (!state.experience.length) state.experience.push({ id: uid(), role: title || (lang==='ar'?'المسمى الوظيفي':'Job Title'), company: '', start: '', end: '', desc: '' });
       const target = state.experience[0];
       const existing = (target.desc || '').trim();
-      const toAdd = bullets.map(b => (lang==='ar' ? `• ${b}` : `• ${b}`)).join('\n');
+      const toAdd = sug.items.map(b => `• ${b}`).join('\n');
       target.desc = existing ? (existing + '\n' + toAdd) : toAdd;
       renderExperience(); persist(); renderCV();
-    };
-    document.getElementById('aiApplyCourses').onclick = () => {
+      return;
+    }
+    if (sug.kind === 'courses') {
       const secTitle = lang === 'ar' ? 'الشهادات والدورات' : 'Certifications & Courses';
       let sec = state.customSections.find(s => (s.title || '').trim().toLowerCase() === secTitle.toLowerCase());
       if (!sec) {
@@ -1231,13 +1548,22 @@
         const key = 'custom:' + sec.id;
         if (!state.sectionOrder.includes(key)) state.sectionOrder.push(key);
       }
-      courses.forEach(c => {
+      sug.items.forEach(c => {
         if (!(sec.items || []).some(it => (it.title||'').toLowerCase() === c.toLowerCase())) {
           sec.items.push({ id: uid(), title: c, subtitle: '', date: '', desc: '' });
         }
       });
       renderCustomSections(); applySectionOrder(); persist(); renderCV();
-    };
+    }
+  }
+
+  function generateAiSuggestions() {
+    aiSeed = (aiSeed + 1) % 50;
+    renderAiSuggestions();
+  }
+  function moreAiSuggestions() {
+    aiSeed = (aiSeed + 2) % 50;
+    renderAiSuggestions();
   }
 
   // ---------- TRANSLATION ----------
@@ -1543,7 +1869,9 @@
     document.getElementById('customSectionsContainer').addEventListener('click', onCustomSectionClick);
 
     document.getElementById('aiSuggestBtn').addEventListener('click', generateAiSuggestions);
+    document.getElementById('aiMoreBtn').addEventListener('click', moreAiSuggestions);
     document.getElementById('aiClearBtn').addEventListener('click', () => { document.getElementById('aiSuggestions').innerHTML = ''; });
+    document.getElementById('aiSuggestType').addEventListener('change', () => { aiSeed = 0; renderAiSuggestions(); });
     document.getElementById('translateEnBtn').addEventListener('click', translateResumeToEnglish);
 
     // delegated list events
