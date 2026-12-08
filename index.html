@@ -221,15 +221,21 @@
 
           <!-- Summary -->
           <section class="form-section" data-section="summary">
-            <button class="section-head" type="button">
-              <span class="section-head-left">
-                <span class="section-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 7h10M7 12h10M7 17h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <div class="section-head-row">
+              <button class="section-head" type="button">
+                <span class="section-head-left">
+                  <span class="section-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 7h10M7 12h10M7 17h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="section-title" data-i18n="secSummary">الملخص المهني</span>
                 </span>
-                <span class="section-title" data-i18n="secSummary">الملخص المهني</span>
-              </span>
-              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </button>
+                <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <div class="section-reorder">
+                <button class="icon-action" type="button" data-move-section="summary" data-dir="up" title="Up">↑</button>
+                <button class="icon-action" type="button" data-move-section="summary" data-dir="down" title="Down">↓</button>
+              </div>
+            </div>
             <div class="section-body">
               <label class="field full">
                 <span data-i18n="summaryLabel">نبذة مختصرة عن خبراتك وأهدافك</span>
@@ -241,15 +247,21 @@
 
           <!-- Experience -->
           <section class="form-section" data-section="experience">
-            <button class="section-head" type="button">
-              <span class="section-head-left">
-                <span class="section-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 7V5h6v2" stroke="currentColor" stroke-width="1.5"/></svg>
+            <div class="section-head-row">
+              <button class="section-head" type="button">
+                <span class="section-head-left">
+                  <span class="section-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 7V5h6v2" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                  <span class="section-title" data-i18n="secExperience">الخبرة العملية</span>
                 </span>
-                <span class="section-title" data-i18n="secExperience">الخبرة العملية</span>
-              </span>
-              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </button>
+                <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <div class="section-reorder">
+                <button class="icon-action" type="button" data-move-section="experience" data-dir="up" title="Up">↑</button>
+                <button class="icon-action" type="button" data-move-section="experience" data-dir="down" title="Down">↓</button>
+              </div>
+            </div>
             <div class="section-body">
               <div id="experienceList" class="items-list"></div>
               <button class="add-btn" id="addExperienceBtn" type="button">
@@ -261,15 +273,21 @@
 
           <!-- Education -->
           <section class="form-section" data-section="education">
-            <button class="section-head" type="button">
-              <span class="section-head-left">
-                <span class="section-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-5 9 5-9 5-9-5z" stroke="currentColor" stroke-width="1.5"/><path d="M7 11.5V15c0 1.7 2.2 3 5 3s5-1.3 5-3v-3.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            <div class="section-head-row">
+              <button class="section-head" type="button">
+                <span class="section-head-left">
+                  <span class="section-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-5 9 5-9 5-9-5z" stroke="currentColor" stroke-width="1.5"/><path d="M7 11.5V15c0 1.7 2.2 3 5 3s5-1.3 5-3v-3.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                  <span class="section-title" data-i18n="secEducation">التعليم</span>
                 </span>
-                <span class="section-title" data-i18n="secEducation">التعليم</span>
-              </span>
-              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </button>
+                <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <div class="section-reorder">
+                <button class="icon-action" type="button" data-move-section="education" data-dir="up" title="Up">↑</button>
+                <button class="icon-action" type="button" data-move-section="education" data-dir="down" title="Down">↓</button>
+              </div>
+            </div>
             <div class="section-body">
               <div id="educationList" class="items-list"></div>
               <button class="add-btn" id="addEducationBtn" type="button">
@@ -281,15 +299,21 @@
 
           <!-- Skills -->
           <section class="form-section" data-section="skills">
-            <button class="section-head" type="button">
-              <span class="section-head-left">
-                <span class="section-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <div class="section-head-row">
+              <button class="section-head" type="button">
+                <span class="section-head-left">
+                  <span class="section-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="section-title" data-i18n="secSkills">المهارات</span>
                 </span>
-                <span class="section-title" data-i18n="secSkills">المهارات</span>
-              </span>
-              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </button>
+                <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <div class="section-reorder">
+                <button class="icon-action" type="button" data-move-section="skills" data-dir="up" title="Up">↑</button>
+                <button class="icon-action" type="button" data-move-section="skills" data-dir="down" title="Down">↓</button>
+              </div>
+            </div>
             <div class="section-body">
               <div class="sub-control" style="margin-top:0;margin-bottom:14px;">
                 <span class="sub-control-label" data-i18n="skillDisplayLabel">طريقة عرض المستوى</span>
@@ -312,15 +336,21 @@
 
           <!-- Languages -->
           <section class="form-section" data-section="languages">
-            <button class="section-head" type="button">
-              <span class="section-head-left">
-                <span class="section-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M4 12h16M12 4c2.5 2.5 4 5 4 8s-1.5 5.5-4 8c-2.5-2.5-4-5-4-8s1.5-5.5 4-8z" stroke="currentColor" stroke-width="1.2"/></svg>
+            <div class="section-head-row">
+              <button class="section-head" type="button">
+                <span class="section-head-left">
+                  <span class="section-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M4 12h16M12 4c2.5 2.5 4 5 4 8s-1.5 5.5-4 8c-2.5-2.5-4-5-4-8s1.5-5.5 4-8z" stroke="currentColor" stroke-width="1.2"/></svg>
+                  </span>
+                  <span class="section-title" data-i18n="secLanguages">اللغات</span>
                 </span>
-                <span class="section-title" data-i18n="secLanguages">اللغات</span>
-              </span>
-              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </button>
+                <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <div class="section-reorder">
+                <button class="icon-action" type="button" data-move-section="languages" data-dir="up" title="Up">↑</button>
+                <button class="icon-action" type="button" data-move-section="languages" data-dir="down" title="Down">↓</button>
+              </div>
+            </div>
             <div class="section-body">
               <div id="languagesList" class="items-list"></div>
               <button class="add-btn" id="addLanguageBtn" type="button">

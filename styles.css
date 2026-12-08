@@ -1540,3 +1540,26 @@ ul { list-style: none; margin: 0; padding: 0; }
   .skill-row-actions { margin-inline-start: auto; }
   .skill-add-row { flex-direction: column; }
 }
+
+/* ============ SECTION REORDER ============ */
+.section-head-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+.section-head-row .section-head {
+  flex: 1;
+  min-width: 0;
+}
+.section-reorder {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 10px;
+  border-inline-start: 1px solid var(--line-light);
+  background: #fff;
+}
+.section-reorder .icon-action { width: 28px; height: 28px; }
+@media (max-width: 560px) {
+  .section-reorder { padding: 0 6px; }
+}

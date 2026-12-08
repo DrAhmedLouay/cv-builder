@@ -365,6 +365,7 @@
         { id: uid(), name: 'العربية', level: 'اللغة الأم' },
         { id: uid(), name: 'الإنجليزية', level: 'متقدم' }
       ],
+      sectionOrder: ['summary','experience','education','skills','languages'],
       settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'ar', font: 'Cairo', showPhoto: true, fontSize: 'm', lineHeight: 'normal', margin: 'normal', photoSize: 'm', photoShape: 'circle', headingCase: 'normal', skillDisplay: 'tags' }
     };
     const sampleEn = {
@@ -399,6 +400,7 @@
         { id: uid(), name: 'Arabic', level: 'Native' },
         { id: uid(), name: 'English', level: 'Professional' }
       ],
+      sectionOrder: ['summary','experience','education','skills','languages'],
       settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'en', font: 'Inter', showPhoto: true, fontSize: 'm', lineHeight: 'normal', margin: 'normal', photoSize: 'm', photoShape: 'circle', headingCase: 'normal', skillDisplay: 'tags' }
     };
     return lang === 'en' ? sampleEn : sampleAr;
@@ -414,7 +416,7 @@
     } catch { return null; }
   }
 
-  let state = load() || defaultData();
+  let state = normalize(load() || defaultData());
   let uiLang = localStorage.getItem('cv_builder_ui_lang') || 'ar';
   let saveTimer = null;
   let zoom = 1;
@@ -599,6 +601,8 @@
         <div class="item-card-head">
           <span class="item-card-title">${t('language')} ${idx + 1}</span>
           <div class="item-actions">
+            <button class="icon-action" data-action="lang-up" data-id="${item.id}" title="${t('moveUp')}" ${idx===0?'disabled':''} style="${idx===0?'opacity:.35;pointer-events:none':''}">↑</button>
+            <button class="icon-action" data-action="lang-down" data-id="${item.id}" title="${t('moveDown')}" ${idx===state.languages.length-1?'disabled':''} style="${idx===state.languages.length-1?'opacity:.35;pointer-events:none':''}">↓</button>
             <button class="icon-action danger" data-action="lang-del" data-id="${item.id}" title="${t('remove')}">✕</button>
           </div>
         </div>
@@ -799,6 +803,21 @@
     const name = esc(p.name || (isAr ? 'اسمك الكامل' : 'Your Name'));
     const title = esc(p.title || (isAr ? 'المسمى الوظيفي' : 'Job Title'));
 
+    const sectionMap = {
+      summary: summarySection,
+      experience: expSection,
+      education: eduSection,
+      skills: skillsSection,
+      languages: langsSection
+    };
+    const order = getSectionOrder();
+    const orderedMain = order.map(k => sectionMap[k] || '').join('');
+    // modern keeps skills/languages in sidebar, others in main
+    const sidebarKeys = new Set(['skills','languages']);
+    const orderedMainModern = order.filter(k => !sidebarKeys.has(k)).map(k => sectionMap[k] || '').join('');
+    const skillsInSidebar = order.includes('skills');
+    const langsInSidebar = order.includes('languages');
+
     if (s.template === 'modern') {
       root.innerHTML = `
         <div class="cv-modern">
@@ -811,7 +830,7 @@
                 <h3 class="cv-side-title">${isAr ? 'التواصل' : 'Contact'}</h3>
                 <div class="cv-contact">${contactHtml}</div>
               </div>` : ''}
-            ${skillItems.length ? `
+            ${skillsInSidebar && skillItems.length ? `
               <div class="cv-side-section">
                 <h3 class="cv-side-title">${esc(L.secSkills)}</h3>
                 ${skillMode === 'tags'
@@ -827,7 +846,7 @@
                         </div>`).join('')}
                     </div>`}
               </div>` : ''}
-            ${langItems.length ? `
+            ${langsInSidebar && langItems.length ? `
               <div class="cv-side-section">
                 <h3 class="cv-side-title">${esc(L.secLanguages)}</h3>
                 <div class="cv-langs">
@@ -837,9 +856,9 @@
           </aside>
           <main class="cv-main">
             <div class="cv-body">
-              ${summarySection}
-              ${expSection}
-              ${eduSection}
+              ${orderedMainModern}
+              ${!skillsInSidebar ? skillsSection : ''}
+              ${!langsInSidebar ? langsSection : ''}
             </div>
           </main>
         </div>`;
@@ -855,11 +874,7 @@
           </div>
         </header>
         <div class="cv-body">
-          ${summarySection}
-          ${expSection}
-          ${eduSection}
-          ${skillsSection}
-          ${langsSection}
+          ${orderedMain}
         </div>`;
       const wrapClass = s.template === 'minimal' ? 'cv-minimal' : (s.template === 'elegant' ? 'cv-elegant' : 'cv-classic');
       root.innerHTML = `<div class="${wrapClass}">${inner}</div>`;
@@ -957,6 +972,25 @@
         const section = head.closest('.form-section');
         section.classList.toggle('open');
       });
+    });
+
+    // section reorder
+    document.getElementById('panelContent').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-move-section]');
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const key = btn.getAttribute('data-move-section');
+      const dir = btn.getAttribute('data-dir');
+      const order = getSectionOrder();
+      const idx = order.indexOf(key);
+      if (idx < 0) return;
+      if (dir === 'up' && idx > 0) [order[idx - 1], order[idx]] = [order[idx], order[idx - 1]];
+      if (dir === 'down' && idx < order.length - 1) [order[idx + 1], order[idx]] = [order[idx], order[idx + 1]];
+      state.sectionOrder = order;
+      applySectionOrder();
+      persist();
+      renderCV();
     });
 
     // personal inputs
@@ -1244,9 +1278,13 @@
   function onLangClick(e) {
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
-    if (btn.getAttribute('data-action') !== 'lang-del') return;
     const id = btn.getAttribute('data-id');
-    state.languages = state.languages.filter(x => x.id !== id);
+    const action = btn.getAttribute('data-action');
+    const idx = state.languages.findIndex(x => x.id === id);
+    if (idx < 0) return;
+    if (action === 'lang-del') state.languages.splice(idx, 1);
+    if (action === 'lang-up' && idx > 0) state.languages.splice(idx - 1, 0, state.languages.splice(idx, 1)[0]);
+    if (action === 'lang-down' && idx < state.languages.length - 1) state.languages.splice(idx + 1, 0, state.languages.splice(idx, 1)[0]);
     renderLanguages();
     persist();
     renderCV();
@@ -1650,8 +1688,12 @@
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const data = JSON.parse(reader.result);
-        if (!data || typeof data !== 'object' || !data.personal) throw new Error('Invalid');
+        let data = JSON.parse(reader.result);
+        if (!data || typeof data !== 'object') throw new Error('Invalid');
+        // unwrap common wrappers
+        if (!data.personal && data.data && typeof data.data === 'object') data = data.data;
+        if (!data.personal && data.resume && typeof data.resume === 'object') data = data.resume;
+        if (!data.personal && data.cv && typeof data.cv === 'object') data = data.cv;
         state = normalize(data);
         persistNow();
         showApp();
@@ -1664,41 +1706,153 @@
     e.target.value = '';
   }
 
+  function pickArray(...candidates) {
+    for (const c of candidates) if (Array.isArray(c)) return c;
+    return null;
+  }
+  function normalizeSkillLevel(v) {
+    if (typeof v === 'string') {
+      const t = v.trim().toLowerCase();
+      const map = {
+        'expert': 95, 'advanced': 85, 'proficient': 80, 'intermediate': 65, 'beginner': 40, 'basic': 35, 'native': 100, 'fluent': 90,
+        'متقدم': 85, 'خبير': 95, 'متوسط': 65, 'مبتدئ': 40, 'أساسي': 35, 'ممتاز': 90, 'جيد جداً': 80, 'جيد جدا': 80, 'جيد': 65
+      };
+      if (map[t] !== undefined) return map[t];
+      const n = Number(t.replace('%',''));
+      if (!Number.isNaN(n)) return normalizeSkillLevel(n);
+      return 80;
+    }
+    const n = Number(v);
+    if (Number.isNaN(n)) return 80;
+    if (n > 0 && n <= 5) return Math.round(n * 20);
+    if (n > 5 && n <= 10) return Math.round(n * 10);
+    return clamp(Math.round(n), 0, 100);
+  }
+  function normalizeSkillItem(x) {
+    if (typeof x === 'string') {
+      const name = x.trim();
+      return name ? { id: uid(), name, level: 80 } : null;
+    }
+    if (x && typeof x === 'object') {
+      const name = String(x.name ?? x.title ?? x.label ?? x.skill ?? x.skillName ?? x.text ?? x.technology ?? x.tool ?? '').trim();
+      if (!name) {
+        // maybe category wrapper
+        const nested = pickArray(x.items, x.skills, x.values, x.children);
+        return null;
+      }
+      const rawLevel = x.level ?? x.value ?? x.percent ?? x.percentage ?? x.rating ?? x.score ?? x.proficiency ?? 80;
+      return { id: x.id || uid(), name, level: normalizeSkillLevel(rawLevel) };
+    }
+    return null;
+  }
+  function flattenSkillArray(arr) {
+    const out = [];
+    arr.forEach(x => {
+      if (x && typeof x === 'object' && !x.name && !x.title && !x.label && !x.skill && !x.skillName && !x.text && !x.technology && !x.tool) {
+        const nested = pickArray(x.items, x.skills, x.values, x.children, x.keywords);
+        if (nested) { out.push(...flattenSkillArray(nested)); return; }
+      }
+      if (x && typeof x === 'object') {
+        const nested = pickArray(x.items, x.skills, x.values, x.children, x.keywords);
+        const selfName = String(x.name ?? x.title ?? x.label ?? x.skill ?? x.skillName ?? x.text ?? x.technology ?? x.tool ?? '').trim();
+        if (nested && !selfName) { out.push(...flattenSkillArray(nested)); return; }
+        // if has name and also nested, keep name
+      }
+      const item = normalizeSkillItem(x);
+      if (item) out.push(item);
+    });
+    return out;
+  }
+  function normalizeSkills(raw, fallback) {
+    if (raw == null) return fallback;
+    if (typeof raw === 'string') {
+      const parts = raw.split(/[,;\n•|]/).map(s => s.trim()).filter(Boolean);
+      if (parts.length) return parts.map(name => ({ id: uid(), name, level: 80 }));
+      return fallback;
+    }
+    const arr = pickArray(raw);
+    if (arr) {
+      const out = flattenSkillArray(arr);
+      return out.length ? out : fallback;
+    }
+    if (raw && typeof raw === 'object') {
+      // maybe { items: [...] }
+      const nested = pickArray(raw.items, raw.skills, raw.values, raw.children, raw.list);
+      if (nested) {
+        const out = flattenSkillArray(nested);
+        return out.length ? out : fallback;
+      }
+      // object map like { "JS": 90, "React": 80 }
+      const entries = Object.entries(raw);
+      if (entries.length) {
+        const out = entries.map(([k, v]) => {
+          const name = String(k).trim();
+          if (!name) return null;
+          if (typeof v === 'number' || typeof v === 'string') return { id: uid(), name, level: normalizeSkillLevel(v) };
+          if (v && typeof v === 'object') return normalizeSkillItem({ name, ...v });
+          return { id: uid(), name, level: 80 };
+        }).filter(Boolean);
+        if (out.length) return out;
+      }
+    }
+    return fallback;
+  }
+
   function normalize(data) {
     const d = defaultData();
-    const s = data.settings || {};
-    const ps = data.personal?.photoSettings || {};
+    const s = data.settings || data.style || data.design || {};
+    const p = data.personal || data.personalInfo || data.profile || data.contact || data.basics || {};
+    const ps = p.photoSettings || data.photoSettings || {};
+    const experienceRaw = pickArray(data.experience, data.experiences, data.work, data.workExperience, data.employment);
+    const educationRaw = pickArray(data.education, data.educations, data.studies, data.academics);
+    const skillsRaw = data.skills ?? data.skill ?? data.Skills ?? data.technicalSkills ?? data.coreSkills ?? data.competencies ?? data.competences ?? data.expertise ?? p.skills ?? data.sections?.skills;
+    const languagesRaw = pickArray(data.languages, data.language, data.langs, p.languages);
+
     return {
       personal: {
-        name: data.personal?.name || '',
-        title: data.personal?.title || '',
-        email: data.personal?.email || '',
-        phone: data.personal?.phone || '',
-        location: data.personal?.location || '',
-        website: data.personal?.website || '',
-        summary: data.personal?.summary || '',
-        photo: data.personal?.photo || '',
-        photoOriginal: data.personal?.photoOriginal || data.personal?.photo || '',
+        name: String(p.name ?? p.fullName ?? p.full_name ?? [p.firstName, p.lastName].filter(Boolean).join(' ') ?? data.name ?? '').trim(),
+        title: String(p.title ?? p.jobTitle ?? p.headline ?? p.role ?? data.title ?? '').trim(),
+        email: String(p.email ?? p.mail ?? data.email ?? '').trim(),
+        phone: String(p.phone ?? p.mobile ?? p.phoneNumber ?? data.phone ?? '').trim(),
+        location: String(p.location ?? p.address ?? p.city ?? p.country ?? data.location ?? '').trim(),
+        website: String(p.website ?? p.linkedin ?? p.link ?? p.url ?? data.website ?? '').trim(),
+        summary: String(p.summary ?? p.about ?? p.profile ?? p.objective ?? data.summary ?? '').trim(),
+        photo: String(p.photo ?? p.photoUrl ?? p.image ?? p.avatar ?? data.photo ?? '').trim(),
+        photoOriginal: String(p.photoOriginal ?? p.originalPhoto ?? p.photo ?? p.photoUrl ?? p.image ?? p.avatar ?? data.photo ?? '').trim(),
         photoSettings: { ...defaultPhotoSettings(), ...ps }
       },
-      experience: Array.isArray(data.experience) ? data.experience.map(x => ({
-        id: x.id || uid(), role: x.role || '', company: x.company || '', start: x.start || '', end: x.end || '', desc: x.desc || ''
+      experience: experienceRaw ? experienceRaw.map(x => ({
+        id: x?.id || uid(),
+        role: String(x?.role ?? x?.title ?? x?.position ?? x?.jobTitle ?? '').trim(),
+        company: String(x?.company ?? x?.employer ?? x?.organization ?? x?.name ?? '').trim(),
+        start: String(x?.start ?? x?.startDate ?? x?.from ?? x?.dateStart ?? '').trim(),
+        end: String(x?.end ?? x?.endDate ?? x?.to ?? x?.dateEnd ?? (x?.current ? (uiLang === 'ar' ? 'حتى الآن' : 'Present') : '') ?? '').trim(),
+        desc: String(x?.desc ?? x?.description ?? x?.summary ?? x?.details ?? (Array.isArray(x?.bullets) ? x.bullets.map(b=>`• ${b}`).join('\n') : '') ?? '').trim()
       })) : d.experience,
-      education: Array.isArray(data.education) ? data.education.map(x => ({
-        id: x.id || uid(), degree: x.degree || '', school: x.school || '', year: x.year || '', notes: x.notes || ''
+      education: educationRaw ? educationRaw.map(x => ({
+        id: x?.id || uid(),
+        degree: String(x?.degree ?? x?.title ?? x?.field ?? x?.study ?? '').trim(),
+        school: String(x?.school ?? x?.institution ?? x?.university ?? x?.academy ?? '').trim(),
+        year: String(x?.year ?? x?.date ?? x?.graduation ?? x?.endDate ?? x?.end ?? '').trim(),
+        notes: String(x?.notes ?? x?.note ?? x?.description ?? x?.grade ?? '').trim()
       })) : d.education,
-      skills: Array.isArray(data.skills) ? data.skills.map(x => {
-        if (typeof x === 'string') return { id: uid(), name: x.trim(), level: 80 };
-        if (x && typeof x === 'object') return { id: x.id || uid(), name: String(x.name || '').trim(), level: clamp(Number(x.level ?? 80), 0, 100) };
-        return null;
-      }).filter(x => x && x.name) : d.skills,
-      languages: Array.isArray(data.languages) ? data.languages.map(x => ({
-        id: x.id || uid(), name: x.name || '', level: x.level || ''
-      })) : d.languages,
+      skills: normalizeSkills(skillsRaw, d.skills),
+      languages: languagesRaw ? languagesRaw.map(x => ({
+        id: x?.id || uid(),
+        name: String((typeof x === 'string' ? x : (x?.name ?? x?.language ?? x?.label ?? ''))).trim(),
+        level: String((typeof x === 'string' ? '' : (x?.level ?? x?.proficiency ?? x?.fluency ?? x?.value ?? ''))).trim()
+      })).filter(x => x.name || x.level) : d.languages,
+      sectionOrder: (() => {
+        const def = ['summary','experience','education','skills','languages'];
+        const raw = data.sectionOrder ?? data.order ?? s.sectionOrder;
+        const arr = Array.isArray(raw) ? raw.filter(x => def.includes(x)) : [];
+        def.forEach(k => { if (!arr.includes(k)) arr.push(k); });
+        return arr;
+      })(),
       settings: {
         template: ['classic','modern','minimal','elegant'].includes(s.template) ? s.template : 'classic',
-        accent: typeof s.accent === 'string' ? s.accent : '#1f6f5c',
-        cvLang: s.cvLang === 'en' ? 'en' : 'ar',
+        accent: typeof s.accent === 'string' ? s.accent : (typeof s.accentColor === 'string' ? s.accentColor : '#1f6f5c'),
+        cvLang: (s.cvLang === 'en' || s.lang === 'en' || s.language === 'en') ? 'en' : 'ar',
         font: ['Cairo','Inter','Tajawal','IBM Plex Sans Arabic'].includes(s.font) ? s.font : 'Cairo',
         showPhoto: s.showPhoto !== false,
         fontSize: ['s','m','l'].includes(s.fontSize) ? s.fontSize : 'm',
@@ -1787,6 +1941,30 @@
     applyUiLang();
   }
 
+  function getSectionOrder() {
+    const def = ['summary','experience','education','skills','languages'];
+    const arr = Array.isArray(state.sectionOrder) ? state.sectionOrder.filter(x => def.includes(x)) : [];
+    def.forEach(k => { if (!arr.includes(k)) arr.push(k); });
+    state.sectionOrder = arr;
+    return arr;
+  }
+
+  function applySectionOrder() {
+    const container = document.getElementById('panelContent');
+    const order = getSectionOrder();
+    order.forEach(key => {
+      const el = container.querySelector(`.form-section[data-section="${key}"]`);
+      if (el) container.appendChild(el);
+    });
+    // update disabled states
+    order.forEach((key, idx) => {
+      const up = container.querySelector(`[data-move-section="${key}"][data-dir="up"]`);
+      const down = container.querySelector(`[data-move-section="${key}"][data-dir="down"]`);
+      if (up) up.style.opacity = idx === 0 ? '.35' : '';
+      if (down) down.style.opacity = idx === order.length - 1 ? '.35' : '';
+    });
+  }
+
   function renderAll() {
     bindPersonalInputs();
     renderPhoto();
@@ -1795,6 +1973,7 @@
     renderSkills();
     renderLanguages();
     syncDesignControls();
+    applySectionOrder();
     renderCV();
     updateZoom();
   }
