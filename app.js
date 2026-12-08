@@ -32,7 +32,33 @@
       secSkills: 'المهارات',
       secLanguages: 'اللغات',
       uploadPhoto: 'رفع صورة',
+      editPhoto: 'تعديل الصورة',
       removePhoto: 'إزالة',
+      photoEditorTitle: 'تعديل الصورة الشخصية',
+      photoEditorSub: 'اضبط الحجم والموضع والفلاتر. التعديلات تُطبّق على معاينة السيرة.',
+      dragHint: 'اسحب الصورة لضبط الموضع',
+      photoShape: 'شكل الإطار',
+      shapeCircle: 'دائري',
+      shapeRounded: 'مربع دائري',
+      shapeSquare: 'مربع',
+      zoom: 'التكبير',
+      posX: 'الموضع الأفقي',
+      posY: 'الموضع العمودي',
+      rotation: 'الدوران',
+      brightness: 'السطوع',
+      contrast: 'التباين',
+      saturation: 'التشبع',
+      warmth: 'الدفء',
+      grayscale: 'أبيض وأسود',
+      aiEnhanceTitle: 'تحسين الصورة بالذكاء الاصطناعي',
+      aiEnhanceDesc: 'يحلّل الصورة ويضبط الإضاءة والتباين والحدة تلقائيًا على جهازك (بدون رفع الصورة).',
+      aiEnhanceBtn: 'تحسين ذكي',
+      aiEnhancing: 'جارٍ تحليل الصورة وتحسينها...',
+      aiEnhanced: 'تم التحسين تلقائيًا. يمكنك تعديل النتيجة يدويًا.',
+      aiNoPhoto: 'ارفع صورة أولًا.',
+      resetEdits: 'إعادة ضبط',
+      cancel: 'إلغاء',
+      savePhoto: 'حفظ الصورة',
       fullName: 'الاسم الكامل',
       jobTitle: 'المسمى الوظيفي',
       email: 'البريد الإلكتروني',
@@ -50,10 +76,30 @@
       tplClassic: 'كلاسيكي',
       tplModern: 'عصري',
       tplMinimal: 'بسيط',
+      tplElegant: 'أنيق',
       accentColor: 'لون التمييز',
+      customColor: 'مخصص',
       cvLang: 'لغة السيرة الذاتية',
       cvLangHint: 'يغيّر اتجاه وتنسيق ورقة السيرة الذاتية.',
       fontLabel: 'الخط',
+      fontSizeLabel: 'حجم الخط',
+      lineHeightLabel: 'تباعد الأسطر',
+      marginLabel: 'هوامش الصفحة',
+      photoSettingsLabel: 'الصورة الشخصية',
+      photoSizeLabel: 'حجم الصورة',
+      photoShapeLabel: 'شكل الصورة في السيرة',
+      headingsLabel: 'العناوين',
+      headingUppercase: 'عناوين بأحرف كبيرة (EN)',
+      headingUppercaseSub: 'مناسب للعناوين الإنجليزية.',
+      sizeS: 'صغير',
+      sizeM: 'متوسط',
+      sizeL: 'كبير',
+      lhCompact: 'مضغوط',
+      lhNormal: 'عادي',
+      lhRelaxed: 'مريح',
+      marginNarrow: 'ضيقة',
+      marginNormal: 'عادية',
+      marginWide: 'واسعة',
       showPhoto: 'إظهار الصورة الشخصية',
       showPhotoSub: 'بعض الجهات تفضّل سيرة بدون صورة.',
       resetData: 'مسح البيانات والبدء من جديد',
@@ -132,7 +178,33 @@
       secSkills: 'Skills',
       secLanguages: 'Languages',
       uploadPhoto: 'Upload photo',
+      editPhoto: 'Edit photo',
       removePhoto: 'Remove',
+      photoEditorTitle: 'Edit profile photo',
+      photoEditorSub: 'Adjust size, position, and filters. Changes apply to the resume preview.',
+      dragHint: 'Drag image to reposition',
+      photoShape: 'Frame shape',
+      shapeCircle: 'Circle',
+      shapeRounded: 'Rounded',
+      shapeSquare: 'Square',
+      zoom: 'Zoom',
+      posX: 'Horizontal position',
+      posY: 'Vertical position',
+      rotation: 'Rotation',
+      brightness: 'Brightness',
+      contrast: 'Contrast',
+      saturation: 'Saturation',
+      warmth: 'Warmth',
+      grayscale: 'Grayscale',
+      aiEnhanceTitle: 'AI photo enhancement',
+      aiEnhanceDesc: 'Analyzes the photo and auto-adjusts lighting, contrast, and sharpness on your device (no upload).',
+      aiEnhanceBtn: 'AI enhance',
+      aiEnhancing: 'Analyzing and enhancing photo...',
+      aiEnhanced: 'Auto-enhanced. You can fine-tune the result manually.',
+      aiNoPhoto: 'Upload a photo first.',
+      resetEdits: 'Reset',
+      cancel: 'Cancel',
+      savePhoto: 'Save photo',
       fullName: 'Full name',
       jobTitle: 'Job title',
       email: 'Email',
@@ -150,10 +222,30 @@
       tplClassic: 'Classic',
       tplModern: 'Modern',
       tplMinimal: 'Minimal',
+      tplElegant: 'Elegant',
       accentColor: 'Accent color',
+      customColor: 'Custom',
       cvLang: 'Resume language',
       cvLangHint: 'Changes the direction and layout of the resume sheet.',
       fontLabel: 'Font',
+      fontSizeLabel: 'Font size',
+      lineHeightLabel: 'Line spacing',
+      marginLabel: 'Page margins',
+      photoSettingsLabel: 'Profile photo',
+      photoSizeLabel: 'Photo size',
+      photoShapeLabel: 'Photo shape in resume',
+      headingsLabel: 'Headings',
+      headingUppercase: 'Uppercase headings (EN)',
+      headingUppercaseSub: 'Useful for English section titles.',
+      sizeS: 'Small',
+      sizeM: 'Medium',
+      sizeL: 'Large',
+      lhCompact: 'Compact',
+      lhNormal: 'Normal',
+      lhRelaxed: 'Relaxed',
+      marginNarrow: 'Narrow',
+      marginNormal: 'Normal',
+      marginWide: 'Wide',
       showPhoto: 'Show profile photo',
       showPhotoSub: 'Some employers prefer a resume without a photo.',
       resetData: 'Clear data and start over',
@@ -210,6 +302,21 @@
   const STORAGE_KEY = 'cv_builder_v1';
   const uid = () => Math.random().toString(36).slice(2, 10);
 
+  function defaultPhotoSettings() {
+    return {
+      zoom: 1,
+      x: 0,
+      y: 0,
+      rotate: 0,
+      brightness: 100,
+      contrast: 100,
+      saturate: 100,
+      grayscale: 0,
+      warmth: 0,
+      shape: 'circle'
+    };
+  }
+
   function defaultData() {
     const lang = document.documentElement.lang === 'en' ? 'en' : 'ar';
     const sampleAr = {
@@ -221,7 +328,9 @@
         location: 'الرياض، السعودية',
         website: 'linkedin.com/in/ahmed',
         summary: 'مهندس برمجيات بخبرة 5 سنوات في تطوير تطبيقات الويب والأنظمة الخلفية. متخصص في بناء منتجات قابلة للتوسع وتحسين تجربة المستخدم. أسعى للمساهمة في فريق طموح يقدم حلولًا مؤثرة.',
-        photo: ''
+        photo: '',
+        photoOriginal: '',
+        photoSettings: defaultPhotoSettings()
       },
       experience: [
         { id: uid(), role: 'مهندس برمجيات أول', company: 'شركة تقنية', start: '2022', end: 'حتى الآن', desc: '• تطوير وصيانة تطبيقات ويب تخدم أكثر من 50 ألف مستخدم.\n• تحسين أداء الواجهة وتقليل زمن التحميل بنسبة 35%.\n• التعاون مع فريق متعدد التخصصات لإطلاق ميزات جديدة.' },
@@ -235,7 +344,7 @@
         { id: uid(), name: 'العربية', level: 'اللغة الأم' },
         { id: uid(), name: 'الإنجليزية', level: 'متقدم' }
       ],
-      settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'ar', font: 'Cairo', showPhoto: true }
+      settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'ar', font: 'Cairo', showPhoto: true, fontSize: 'm', lineHeight: 'normal', margin: 'normal', photoSize: 'm', photoShape: 'circle', headingCase: 'normal' }
     };
     const sampleEn = {
       personal: {
@@ -246,7 +355,9 @@
         location: 'Riyadh, Saudi Arabia',
         website: 'linkedin.com/in/ahmed',
         summary: 'Software engineer with 5 years of experience building web applications and backend systems. Focused on scalable products and strong user experiences. Looking to contribute to an ambitious team delivering impactful solutions.',
-        photo: ''
+        photo: '',
+        photoOriginal: '',
+        photoSettings: defaultPhotoSettings()
       },
       experience: [
         { id: uid(), role: 'Senior Software Engineer', company: 'Tech Company', start: '2022', end: 'Present', desc: '• Built and maintained web applications serving 50k+ users.\n• Improved frontend performance and reduced load time by 35%.\n• Collaborated with a cross-functional team to ship new features.' },
@@ -260,7 +371,7 @@
         { id: uid(), name: 'Arabic', level: 'Native' },
         { id: uid(), name: 'English', level: 'Professional' }
       ],
-      settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'en', font: 'Inter', showPhoto: true }
+      settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'en', font: 'Inter', showPhoto: true, fontSize: 'm', lineHeight: 'normal', margin: 'normal', photoSize: 'm', photoShape: 'circle', headingCase: 'normal' }
     };
     return lang === 'en' ? sampleEn : sampleAr;
   }
@@ -279,6 +390,16 @@
   let uiLang = localStorage.getItem('cv_builder_ui_lang') || 'ar';
   let saveTimer = null;
   let zoom = 1;
+
+  // Photo editor runtime
+  let photoEditor = {
+    open: false,
+    img: null,
+    originalSrc: '',
+    settings: defaultPhotoSettings(),
+    dragging: false,
+    dragStart: null
+  };
 
   function t(key) { return (I18N[uiLang] && I18N[uiLang][key]) || I18N.ar[key] || key; }
   function esc(s) {
@@ -519,7 +640,17 @@
     root.style.setProperty('--cv-accent', s.accent || '#1f6f5c');
     root.style.setProperty('--cv-accent-soft', hexToSoft(s.accent || '#1f6f5c'));
     root.style.fontFamily = `'${s.font || 'Cairo'}', ${s.font === 'Inter' ? "'Cairo', " : "'Inter', "}system-ui, sans-serif`;
-    root.className = `cv-page template-${s.template || 'classic'}`;
+    const classes = [
+      'cv-page',
+      `template-${s.template || 'classic'}`,
+      `size-${s.fontSize || 'm'}`,
+      `lh-${s.lineHeight || 'normal'}`,
+      `margin-${s.margin || 'normal'}`,
+      `photo-${s.photoSize || 'm'}`,
+      `photo-shape-${s.photoShape || 'circle'}`,
+      s.headingCase === 'upper' ? 'heading-upper' : ''
+    ].filter(Boolean);
+    root.className = classes.join(' ');
 
     const contact = contactItems(p);
     const contactHtml = contact.map(c => `
@@ -633,7 +764,7 @@
           </main>
         </div>`;
     } else {
-      // classic + minimal share structure
+      // classic + minimal + elegant share structure
       const inner = `
         <header class="cv-header">
           ${photoHtml}
@@ -650,9 +781,8 @@
           ${skillsSection}
           ${langsSection}
         </div>`;
-      root.innerHTML = s.template === 'minimal'
-        ? `<div class="cv-minimal">${inner}</div>`
-        : `<div class="cv-classic">${inner}</div>`;
+      const wrapClass = s.template === 'minimal' ? 'cv-minimal' : (s.template === 'elegant' ? 'cv-elegant' : 'cv-classic');
+      root.innerHTML = `<div class="${wrapClass}">${inner}</div>`;
     }
 
     // sync mobile preview if open
@@ -763,12 +893,37 @@
 
     // photo
     document.getElementById('photoInput').addEventListener('change', handlePhoto);
+    document.getElementById('editPhotoBtn').addEventListener('click', openPhotoEditor);
     document.getElementById('removePhotoBtn').addEventListener('click', () => {
       state.personal.photo = '';
+      state.personal.photoOriginal = '';
+      state.personal.photoSettings = defaultPhotoSettings();
       renderPhoto();
       persist();
       renderCV();
     });
+
+    // photo modal
+    document.getElementById('closePhotoModal').addEventListener('click', closePhotoEditor);
+    document.getElementById('cancelPhotoModal').addEventListener('click', closePhotoEditor);
+    document.getElementById('savePhotoModal').addEventListener('click', savePhotoEdits);
+    document.getElementById('resetPhotoEdits').addEventListener('click', resetPhotoEdits);
+    document.getElementById('aiEnhanceBtn').addEventListener('click', applyAiEnhance);
+    document.getElementById('photoModal').addEventListener('click', (e) => {
+      if (e.target.id === 'photoModal') closePhotoEditor();
+    });
+    ['photoZoom','photoX','photoY','photoRotate','photoBrightness','photoContrast','photoSaturate','photoWarmth','photoGrayscale'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', onPhotoControlInput);
+    });
+    document.getElementById('photoShapeSwitch').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-shape]');
+      if (!btn) return;
+      photoEditor.settings.shape = btn.getAttribute('data-shape');
+      syncPhotoEditorControls();
+      drawPhotoEditor();
+    });
+    wirePhotoDrag();
 
     // add buttons
     document.getElementById('addExperienceBtn').addEventListener('click', () => {
@@ -852,12 +1007,17 @@
       persist();
       renderCV();
     });
+    document.getElementById('customAccent').addEventListener('input', (e) => {
+      state.settings.accent = e.target.value;
+      syncDesignControls();
+      persist();
+      renderCV();
+    });
     document.getElementById('cvLangSwitch').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-cvlang]');
       if (!btn) return;
       state.settings.cvLang = btn.getAttribute('data-cvlang');
-      // also switch font default sensibly
-      if (state.settings.cvLang === 'en' && state.settings.font === 'Cairo') state.settings.font = 'Inter';
+      if (state.settings.cvLang === 'en' && (state.settings.font === 'Cairo' || state.settings.font === 'Tajawal' || state.settings.font === 'IBM Plex Sans Arabic')) state.settings.font = 'Inter';
       if (state.settings.cvLang === 'ar' && state.settings.font === 'Inter') state.settings.font = 'Cairo';
       syncDesignControls();
       persist();
@@ -871,8 +1031,28 @@
       persist();
       renderCV();
     });
+    const bindSeg = (id, key, attr) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        const btn = e.target.closest(`[${attr}]`);
+        if (!btn) return;
+        state.settings[key] = btn.getAttribute(attr);
+        syncDesignControls();
+        persist();
+        renderCV();
+      });
+    };
+    bindSeg('fontSizeSwitch', 'fontSize', 'data-fontsize');
+    bindSeg('lineHeightSwitch', 'lineHeight', 'data-lineheight');
+    bindSeg('marginSwitch', 'margin', 'data-margin');
+    bindSeg('photoSizeSwitch', 'photoSize', 'data-photosize');
+    bindSeg('photoShapeSetting', 'photoShape', 'data-photoshape');
     document.getElementById('showPhotoToggle').addEventListener('change', (e) => {
       state.settings.showPhoto = e.target.checked;
+      persist();
+      renderCV();
+    });
+    document.getElementById('headingUppercaseToggle').addEventListener('change', (e) => {
+      state.settings.headingCase = e.target.checked ? 'upper' : 'normal';
       persist();
       renderCV();
     });
@@ -969,16 +1149,343 @@
     renderCV();
   }
 
+  // ---------- PHOTO EDITOR ----------
+  function getPhotoSettings() {
+    const d = defaultPhotoSettings();
+    const s = state.personal.photoSettings || {};
+    return {
+      zoom: clamp(Number(s.zoom ?? d.zoom), 0.5, 3),
+      x: clamp(Number(s.x ?? d.x), -100, 100),
+      y: clamp(Number(s.y ?? d.y), -100, 100),
+      rotate: clamp(Number(s.rotate ?? d.rotate), -180, 180),
+      brightness: clamp(Number(s.brightness ?? d.brightness), 50, 150),
+      contrast: clamp(Number(s.contrast ?? d.contrast), 50, 150),
+      saturate: clamp(Number(s.saturate ?? d.saturate), 0, 180),
+      grayscale: clamp(Number(s.grayscale ?? d.grayscale), 0, 100),
+      warmth: clamp(Number(s.warmth ?? d.warmth), -40, 40),
+      shape: ['circle','rounded','square'].includes(s.shape) ? s.shape : 'circle'
+    };
+  }
+  function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+  function drawPhotoToCanvas(canvas, img, settings, size) {
+    const S = size || 800;
+    canvas.width = S;
+    canvas.height = S;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, S, S);
+
+    // clip shape
+    ctx.save();
+    ctx.beginPath();
+    if (settings.shape === 'circle') {
+      ctx.arc(S/2, S/2, S/2, 0, Math.PI * 2);
+    } else if (settings.shape === 'rounded') {
+      const r = Math.round(S * 0.14);
+      roundRect(ctx, 0, 0, S, S, r);
+    } else {
+      ctx.rect(0, 0, S, S);
+    }
+    ctx.closePath();
+    ctx.clip();
+
+    // background
+    ctx.fillStyle = '#f3f6f5';
+    ctx.fillRect(0, 0, S, S);
+
+    // image transform
+    const baseScale = Math.max(S / img.width, S / img.height);
+    const scale = baseScale * (settings.zoom || 1);
+    const drawW = img.width * scale;
+    const drawH = img.height * scale;
+    const offsetX = (settings.x / 100) * (S * 0.45);
+    const offsetY = (settings.y / 100) * (S * 0.45);
+    const cx = S / 2 + offsetX;
+    const cy = S / 2 + offsetY;
+
+    const warmth = settings.warmth || 0;
+    // sepia trick for warmth: combine sepia + saturate/hue via filter string
+    const filter = [
+      `brightness(${settings.brightness}%)`,
+      `contrast(${settings.contrast}%)`,
+      `saturate(${settings.saturate}%)`,
+      `grayscale(${settings.grayscale}%)`,
+      warmth !== 0 ? `sepia(${Math.abs(warmth) * 0.6}%)` : '',
+      warmth !== 0 ? `hue-rotate(${warmth * -0.6}deg)` : ''
+    ].filter(Boolean).join(' ');
+    ctx.filter = filter;
+
+    ctx.translate(cx, cy);
+    ctx.rotate((settings.rotate || 0) * Math.PI / 180);
+    ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.filter = 'none';
+    ctx.restore();
+
+    // subtle border for non-rect
+    ctx.save();
+    ctx.beginPath();
+    if (settings.shape === 'circle') {
+      ctx.arc(S/2, S/2, S/2 - 1, 0, Math.PI * 2);
+    } else if (settings.shape === 'rounded') {
+      const r = Math.round(S * 0.14);
+      roundRect(ctx, 1, 1, S-2, S-2, r);
+    } else {
+      ctx.rect(1, 1, S-2, S-2);
+    }
+    ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w/2, h/2);
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+  }
+
+  async function openPhotoEditor() {
+    const src = state.personal.photoOriginal || state.personal.photo;
+    if (!src) {
+      // no photo yet: trigger upload
+      document.getElementById('photoInput').click();
+      return;
+    }
+    try {
+      photoEditor.img = await loadImage(src);
+    } catch {
+      // fallback to current photo
+      if (state.personal.photo) photoEditor.img = await loadImage(state.personal.photo);
+      else { document.getElementById('photoInput').click(); return; }
+    }
+    photoEditor.originalSrc = src;
+    photoEditor.settings = getPhotoSettings();
+    photoEditor.open = true;
+    const modal = document.getElementById('photoModal');
+    modal.classList.remove('hidden');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    syncPhotoEditorControls();
+    drawPhotoEditor();
+    setAiStatus('');
+  }
+
+  function closePhotoEditor() {
+    const modal = document.getElementById('photoModal');
+    modal.classList.add('hidden');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    photoEditor.open = false;
+    photoEditor.dragging = false;
+  }
+
+  function syncPhotoEditorControls() {
+    const s = photoEditor.settings;
+    const set = (id, val, label) => {
+      const el = document.getElementById(id);
+      if (el) el.value = String(val);
+      const lab = document.getElementById(id + 'Val');
+      if (lab) lab.textContent = label;
+    };
+    set('photoZoom', Math.round(s.zoom * 100), Math.round(s.zoom * 100) + '%');
+    set('photoX', Math.round(s.x), String(Math.round(s.x)));
+    set('photoY', Math.round(s.y), String(Math.round(s.y)));
+    set('photoRotate', Math.round(s.rotate), Math.round(s.rotate) + '°');
+    set('photoBrightness', Math.round(s.brightness), Math.round(s.brightness) + '%');
+    set('photoContrast', Math.round(s.contrast), Math.round(s.contrast) + '%');
+    set('photoSaturate', Math.round(s.saturate), Math.round(s.saturate) + '%');
+    set('photoWarmth', Math.round(s.warmth), String(Math.round(s.warmth)));
+    set('photoGrayscale', Math.round(s.grayscale), Math.round(s.grayscale) + '%');
+    document.querySelectorAll('#photoShapeSwitch .seg').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-shape') === s.shape);
+    });
+  }
+
+  function drawPhotoEditor() {
+    const canvas = document.getElementById('photoCanvas');
+    if (!canvas || !photoEditor.img) return;
+    drawPhotoToCanvas(canvas, photoEditor.img, photoEditor.settings, 800);
+  }
+
+  function onPhotoControlInput(e) {
+    const id = e.target.id;
+    const v = Number(e.target.value);
+    const s = photoEditor.settings;
+    switch (id) {
+      case 'photoZoom': s.zoom = v / 100; break;
+      case 'photoX': s.x = v; break;
+      case 'photoY': s.y = v; break;
+      case 'photoRotate': s.rotate = v; break;
+      case 'photoBrightness': s.brightness = v; break;
+      case 'photoContrast': s.contrast = v; break;
+      case 'photoSaturate': s.saturate = v; break;
+      case 'photoWarmth': s.warmth = v; break;
+      case 'photoGrayscale': s.grayscale = v; break;
+    }
+    syncPhotoEditorControls();
+    drawPhotoEditor();
+  }
+
+  function resetPhotoEdits() {
+    const shape = photoEditor.settings.shape || 'circle';
+    photoEditor.settings = defaultPhotoSettings();
+    photoEditor.settings.shape = shape;
+    syncPhotoEditorControls();
+    drawPhotoEditor();
+    setAiStatus('');
+  }
+
+  async function savePhotoEdits() {
+    if (!photoEditor.img) { closePhotoEditor(); return; }
+    const out = document.createElement('canvas');
+    drawPhotoToCanvas(out, photoEditor.img, photoEditor.settings, 800);
+    state.personal.photo = out.toDataURL('image/jpeg', 0.9);
+    state.personal.photoOriginal = photoEditor.originalSrc || state.personal.photoOriginal || state.personal.photo;
+    state.personal.photoSettings = { ...photoEditor.settings };
+    // keep resume photo shape in sync with editor choice
+    state.settings.photoShape = photoEditor.settings.shape || state.settings.photoShape || 'circle';
+    syncDesignControls();
+    renderPhoto();
+    persist();
+    renderCV();
+    closePhotoEditor();
+  }
+
+  function setAiStatus(msg, isError) {
+    const el = document.getElementById('aiStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('error', !!isError);
+  }
+
+  async function applyAiEnhance() {
+    if (!photoEditor.img) { setAiStatus(t('aiNoPhoto'), true); return; }
+    const btn = document.getElementById('aiEnhanceBtn');
+    btn.disabled = true;
+    setAiStatus(t('aiEnhancing'));
+    await new Promise(r => setTimeout(r, 200));
+
+    try {
+      // Analyze image luminance from a small sample canvas
+      const sample = document.createElement('canvas');
+      const sw = 160, sh = 160;
+      sample.width = sw; sample.height = sh;
+      const sctx = sample.getContext('2d');
+      sctx.drawImage(photoEditor.img, 0, 0, sw, sh);
+      const data = sctx.getImageData(0, 0, sw, sh).data;
+      let sum = 0, sum2 = 0, count = sw * sh;
+      let dark = 0, bright = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i+1], b = data[i+2];
+        const y = 0.299*r + 0.587*g + 0.114*b;
+        sum += y;
+        sum2 += y * y;
+        if (y < 50) dark++;
+        if (y > 205) bright++;
+      }
+      const mean = sum / count;
+      const variance = sum2 / count - mean * mean;
+      const std = Math.sqrt(Math.max(0, variance));
+      const darkRatio = dark / count;
+      const brightRatio = bright / count;
+
+      // Smart recommendations (non-destructive: adjust sliders only)
+      const s = { ...photoEditor.settings };
+      const brightnessTarget = clamp(100 + (128 - mean) * 0.28, 88, 122);
+      s.brightness = Math.round(brightnessTarget);
+
+      let contrastTarget = 100;
+      if (std < 45) contrastTarget = 100 + (45 - std) * 0.6;
+      else if (std < 60) contrastTarget = 100 + (60 - std) * 0.2;
+      else if (std > 85) contrastTarget = 100 - (std - 85) * 0.25;
+      if (darkRatio > 0.25) contrastTarget += 4;
+      s.contrast = Math.round(clamp(contrastTarget, 85, 125));
+
+      if (s.grayscale === 0) {
+        s.saturate = Math.round(clamp(106 + (50 - std) * 0.08, 95, 118));
+      }
+      if (s.warmth === 0) s.warmth = 4;
+
+      if (brightRatio > 0.25 && mean > 160) {
+        s.brightness = Math.round(clamp(s.brightness - 6, 85, 120));
+        s.contrast = Math.round(clamp(s.contrast + 4, 85, 125));
+      }
+
+      // gentle zoom/center suggestion for portrait if no manual edits
+      if (s.zoom === 1 && s.x === 0 && s.y === 0) {
+        s.zoom = 1.04;
+      }
+
+      photoEditor.settings = s;
+      syncPhotoEditorControls();
+      drawPhotoEditor();
+      setAiStatus(t('aiEnhanced'));
+    } catch (err) {
+      console.error(err);
+      setAiStatus((uiLang === 'ar' ? 'تعذر تحسين الصورة.' : 'Could not enhance photo.'), true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function wirePhotoDrag() {
+    const wrap = document.getElementById('photoCanvasWrap');
+    if (!wrap) return;
+    const getPoint = (e) => {
+      if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      return { x: e.clientX, y: e.clientY };
+    };
+    const start = (e) => {
+      if (!photoEditor.open || !photoEditor.img) return;
+      photoEditor.dragging = true;
+      photoEditor.dragStart = { ...getPoint(e), ox: photoEditor.settings.x, oy: photoEditor.settings.y };
+      wrap.classList.add('dragging');
+      e.preventDefault();
+    };
+    const move = (e) => {
+      if (!photoEditor.dragging || !photoEditor.dragStart) return;
+      const p = getPoint(e);
+      const rect = wrap.getBoundingClientRect();
+      const dx = ((p.x - photoEditor.dragStart.x) / rect.width) * 140;
+      const dy = ((p.y - photoEditor.dragStart.y) / rect.height) * 140;
+      photoEditor.settings.x = clamp(photoEditor.dragStart.ox + dx, -100, 100);
+      photoEditor.settings.y = clamp(photoEditor.dragStart.oy + dy, -100, 100);
+      syncPhotoEditorControls();
+      drawPhotoEditor();
+      e.preventDefault();
+    };
+    const end = () => { photoEditor.dragging = false; wrap.classList.remove('dragging'); };
+    wrap.addEventListener('mousedown', start);
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', end);
+    wrap.addEventListener('touchstart', start, { passive: false });
+    window.addEventListener('touchmove', move, { passive: false });
+    window.addEventListener('touchend', end);
+  }
+
   function handlePhoto(e) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) return;
     const reader = new FileReader();
-    reader.onload = () => {
-      // downscale large images for localStorage
-      const img = new Image();
-      img.onload = () => {
-        const max = 600;
+    reader.onload = async () => {
+      try {
+        const img = await loadImage(reader.result);
+        // store a reasonably sized original for re-editing
+        const max = 1200;
         let w = img.width, h = img.height;
         if (w > max || h > max) {
           const ratio = Math.min(max / w, max / h);
@@ -990,12 +1497,23 @@
         ctx.fillStyle = '#fff';
         ctx.fillRect(0,0,w,h);
         ctx.drawImage(img, 0, 0, w, h);
-        state.personal.photo = canvas.toDataURL('image/jpeg', 0.86);
+        const original = canvas.toDataURL('image/jpeg', 0.9);
+        state.personal.photoOriginal = original;
+        state.personal.photoSettings = defaultPhotoSettings();
+
+        // render initial cropped photo
+        const out = document.createElement('canvas');
+        drawPhotoToCanvas(out, img, state.personal.photoSettings, 800);
+        state.personal.photo = out.toDataURL('image/jpeg', 0.9);
+
         renderPhoto();
         persist();
         renderCV();
-      };
-      img.src = reader.result;
+        // open editor so user can adjust
+        await openPhotoEditor();
+      } catch (err) {
+        console.error(err);
+      }
     };
     reader.readAsDataURL(file);
     e.target.value = '';
@@ -1046,6 +1564,7 @@
   function normalize(data) {
     const d = defaultData();
     const s = data.settings || {};
+    const ps = data.personal?.photoSettings || {};
     return {
       personal: {
         name: data.personal?.name || '',
@@ -1055,7 +1574,9 @@
         location: data.personal?.location || '',
         website: data.personal?.website || '',
         summary: data.personal?.summary || '',
-        photo: data.personal?.photo || ''
+        photo: data.personal?.photo || '',
+        photoOriginal: data.personal?.photoOriginal || data.personal?.photo || '',
+        photoSettings: { ...defaultPhotoSettings(), ...ps }
       },
       experience: Array.isArray(data.experience) ? data.experience.map(x => ({
         id: x.id || uid(), role: x.role || '', company: x.company || '', start: x.start || '', end: x.end || '', desc: x.desc || ''
@@ -1068,11 +1589,17 @@
         id: x.id || uid(), name: x.name || '', level: x.level || ''
       })) : d.languages,
       settings: {
-        template: ['classic','modern','minimal'].includes(s.template) ? s.template : 'classic',
+        template: ['classic','modern','minimal','elegant'].includes(s.template) ? s.template : 'classic',
         accent: typeof s.accent === 'string' ? s.accent : '#1f6f5c',
         cvLang: s.cvLang === 'en' ? 'en' : 'ar',
-        font: s.font === 'Inter' ? 'Inter' : 'Cairo',
-        showPhoto: s.showPhoto !== false
+        font: ['Cairo','Inter','Tajawal','IBM Plex Sans Arabic'].includes(s.font) ? s.font : 'Cairo',
+        showPhoto: s.showPhoto !== false,
+        fontSize: ['s','m','l'].includes(s.fontSize) ? s.fontSize : 'm',
+        lineHeight: ['compact','normal','relaxed'].includes(s.lineHeight) ? s.lineHeight : 'normal',
+        margin: ['narrow','normal','wide'].includes(s.margin) ? s.margin : 'normal',
+        photoSize: ['s','m','l'].includes(s.photoSize) ? s.photoSize : 'm',
+        photoShape: ['circle','rounded','square'].includes(s.photoShape) ? s.photoShape : (ps.shape || 'circle'),
+        headingCase: ['normal','upper'].includes(s.headingCase) ? s.headingCase : 'normal'
       }
     };
   }
@@ -1084,13 +1611,32 @@
     document.querySelectorAll('.swatch').forEach(sw => {
       sw.classList.toggle('selected', sw.getAttribute('data-color').toLowerCase() === (state.settings.accent || '').toLowerCase());
     });
+    const custom = document.getElementById('customAccent');
+    if (custom) custom.value = state.settings.accent || '#1f6f5c';
     document.querySelectorAll('#cvLangSwitch .seg').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-cvlang') === state.settings.cvLang);
     });
     document.querySelectorAll('#fontSwitch .seg').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-font') === state.settings.font);
     });
+    document.querySelectorAll('#fontSizeSwitch .seg').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-fontsize') === (state.settings.fontSize || 'm'));
+    });
+    document.querySelectorAll('#lineHeightSwitch .seg').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lineheight') === (state.settings.lineHeight || 'normal'));
+    });
+    document.querySelectorAll('#marginSwitch .seg').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-margin') === (state.settings.margin || 'normal'));
+    });
+    document.querySelectorAll('#photoSizeSwitch .seg').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-photosize') === (state.settings.photoSize || 'm'));
+    });
+    document.querySelectorAll('#photoShapeSetting .seg').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-photoshape') === (state.settings.photoShape || 'circle'));
+    });
     document.getElementById('showPhotoToggle').checked = !!state.settings.showPhoto;
+    const upper = document.getElementById('headingUppercaseToggle');
+    if (upper) upper.checked = state.settings.headingCase === 'upper';
   }
 
   function updateZoom() {

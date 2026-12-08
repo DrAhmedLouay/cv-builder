@@ -7,7 +7,7 @@
   <meta name="description" content="أنشئ سيرة ذاتية احترافية بالعربية أو الإنجليزية، عدّلها مباشرة، وصدّرها PDF مجانًا." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -186,7 +186,8 @@
                     <span data-i18n="uploadPhoto">رفع صورة</span>
                     <input type="file" id="photoInput" accept="image/*" hidden />
                   </label>
-                  <button class="ghost-btn small-btn" id="removePhotoBtn" type="button" data-i18n="removePhoto">إزالة</button>
+                  <button class="ghost-btn small-btn" id="editPhotoBtn" type="button" data-i18n="editPhoto">تعديل الصورة</button>
+                  <button class="ghost-btn small-btn danger" id="removePhotoBtn" type="button" data-i18n="removePhoto">إزالة</button>
                 </div>
               </div>
               <div class="field-grid">
@@ -345,6 +346,14 @@
                 </div>
                 <span data-i18n="tplMinimal">بسيط</span>
               </button>
+              <button class="template-card" data-template="elegant" type="button">
+                <div class="template-thumb thumb-elegant">
+                  <div class="tt-elegant-head"></div>
+                  <div class="tt-elegant-line"></div>
+                  <div class="tt-elegant-cols"><div></div><div></div></div>
+                </div>
+                <span data-i18n="tplElegant">أنيق</span>
+              </button>
             </div>
           </div>
 
@@ -353,10 +362,16 @@
             <div class="color-swatches" id="colorSwatches">
               <button class="swatch selected" data-color="#1f6f5c" style="--sw:#1f6f5c" aria-label="Teal"></button>
               <button class="swatch" data-color="#2563eb" style="--sw:#2563eb" aria-label="Blue"></button>
+              <button class="swatch" data-color="#0ea5a3" style="--sw:#0ea5a3" aria-label="Cyan"></button>
               <button class="swatch" data-color="#7c3aed" style="--sw:#7c3aed" aria-label="Violet"></button>
+              <button class="swatch" data-color="#dc2626" style="--sw:#dc2626" aria-label="Red"></button>
               <button class="swatch" data-color="#b45309" style="--sw:#b45309" aria-label="Amber"></button>
-              <button class="swatch" data-color="#0f766e" style="--sw:#0f766e" aria-label="Cyan"></button>
-              <button class="swatch" data-color="#1e293b" style="--sw:#1e293b" aria-label="Slate"></button>
+              <button class="swatch" data-color="#334155" style="--sw:#334155" aria-label="Slate"></button>
+              <button class="swatch" data-color="#111827" style="--sw:#111827" aria-label="Black"></button>
+              <label class="color-custom" title="Custom color">
+                <span data-i18n="customColor">مخصص</span>
+                <input type="color" id="customAccent" value="#1f6f5c" />
+              </label>
             </div>
           </div>
 
@@ -371,20 +386,80 @@
 
           <div class="design-group">
             <h3 class="design-label" data-i18n="fontLabel">الخط</h3>
-            <div class="segmented" id="fontSwitch">
+            <div class="segmented segmented-wrap" id="fontSwitch">
               <button class="seg active" data-font="Cairo" type="button">Cairo</button>
+              <button class="seg" data-font="Tajawal" type="button">Tajawal</button>
+              <button class="seg" data-font="IBM Plex Sans Arabic" type="button">IBM Plex</button>
               <button class="seg" data-font="Inter" type="button">Inter</button>
             </div>
           </div>
 
           <div class="design-group">
-            <label class="toggle-row">
+            <h3 class="design-label" data-i18n="fontSizeLabel">حجم الخط</h3>
+            <div class="segmented" id="fontSizeSwitch">
+              <button class="seg" data-fontsize="s" type="button" data-i18n="sizeS">صغير</button>
+              <button class="seg active" data-fontsize="m" type="button" data-i18n="sizeM">متوسط</button>
+              <button class="seg" data-fontsize="l" type="button" data-i18n="sizeL">كبير</button>
+            </div>
+          </div>
+
+          <div class="design-group">
+            <h3 class="design-label" data-i18n="lineHeightLabel">تباعد الأسطر</h3>
+            <div class="segmented" id="lineHeightSwitch">
+              <button class="seg" data-lineheight="compact" type="button" data-i18n="lhCompact">مضغوط</button>
+              <button class="seg active" data-lineheight="normal" type="button" data-i18n="lhNormal">عادي</button>
+              <button class="seg" data-lineheight="relaxed" type="button" data-i18n="lhRelaxed">مريح</button>
+            </div>
+          </div>
+
+          <div class="design-group">
+            <h3 class="design-label" data-i18n="marginLabel">هوامش الصفحة</h3>
+            <div class="segmented" id="marginSwitch">
+              <button class="seg" data-margin="narrow" type="button" data-i18n="marginNarrow">ضيقة</button>
+              <button class="seg active" data-margin="normal" type="button" data-i18n="marginNormal">عادية</button>
+              <button class="seg" data-margin="wide" type="button" data-i18n="marginWide">واسعة</button>
+            </div>
+          </div>
+
+          <div class="design-group">
+            <h3 class="design-label" data-i18n="photoSettingsLabel">الصورة الشخصية</h3>
+            <label class="toggle-row" style="margin-bottom:14px;">
               <div>
                 <span class="toggle-label" data-i18n="showPhoto">إظهار الصورة الشخصية</span>
                 <span class="toggle-sub" data-i18n="showPhotoSub">بعض الجهات تفضّل سيرة بدون صورة.</span>
               </div>
               <span class="toggle">
                 <input type="checkbox" id="showPhotoToggle" checked />
+                <span class="toggle-ui"></span>
+              </span>
+            </label>
+            <div class="sub-control">
+              <span class="sub-control-label" data-i18n="photoSizeLabel">حجم الصورة</span>
+              <div class="segmented" id="photoSizeSwitch">
+                <button class="seg" data-photosize="s" type="button" data-i18n="sizeS">صغير</button>
+                <button class="seg active" data-photosize="m" type="button" data-i18n="sizeM">متوسط</button>
+                <button class="seg" data-photosize="l" type="button" data-i18n="sizeL">كبير</button>
+              </div>
+            </div>
+            <div class="sub-control">
+              <span class="sub-control-label" data-i18n="photoShapeLabel">شكل الصورة</span>
+              <div class="segmented" id="photoShapeSetting">
+                <button class="seg active" data-photoshape="circle" type="button" data-i18n="shapeCircle">دائري</button>
+                <button class="seg" data-photoshape="rounded" type="button" data-i18n="shapeRounded">مربع دائري</button>
+                <button class="seg" data-photoshape="square" type="button" data-i18n="shapeSquare">مربع</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="design-group">
+            <h3 class="design-label" data-i18n="headingsLabel">العناوين</h3>
+            <label class="toggle-row">
+              <div>
+                <span class="toggle-label" data-i18n="headingUppercase">عناوين بأحرف كبيرة (EN)</span>
+                <span class="toggle-sub" data-i18n="headingUppercaseSub">مناسب للعناوين الإنجليزية.</span>
+              </div>
+              <span class="toggle">
+                <input type="checkbox" id="headingUppercaseToggle" />
                 <span class="toggle-ui"></span>
               </span>
             </label>
@@ -426,6 +501,124 @@
         <button class="ghost-btn icon-btn" id="closeMobilePreview" type="button" aria-label="Close">✕</button>
       </div>
       <div class="mobile-preview-body" id="mobilePreviewBody"></div>
+    </div>
+  </div>
+
+  <!-- PHOTO EDITOR MODAL -->
+  <div class="modal-overlay hidden" id="photoModal" aria-hidden="true">
+    <div class="modal photo-modal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="photoModalTitle" data-i18n="photoEditorTitle">تعديل الصورة الشخصية</h2>
+          <p class="modal-sub" data-i18n="photoEditorSub">اضبط الحجم والموضع والفلاتر، ثم احفظ.</p>
+        </div>
+        <button class="ghost-btn icon-btn" id="closePhotoModal" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body photo-editor-layout">
+        <div class="photo-editor-preview">
+          <div class="photo-canvas-wrap" id="photoCanvasWrap">
+            <canvas id="photoCanvas" width="320" height="320"></canvas>
+            <div class="photo-crop-hint" data-i18n="dragHint">اسحب الصورة لضبط الموضع</div>
+          </div>
+          <div class="photo-shape-row">
+            <span class="control-label" data-i18n="photoShape">شكل الإطار</span>
+            <div class="segmented small-seg" id="photoShapeSwitch">
+              <button class="seg active" data-shape="circle" type="button" data-i18n="shapeCircle">دائري</button>
+              <button class="seg" data-shape="rounded" type="button" data-i18n="shapeRounded">مربع دائري</button>
+              <button class="seg" data-shape="square" type="button" data-i18n="shapeSquare">مربع</button>
+            </div>
+          </div>
+        </div>
+        <div class="photo-editor-controls">
+          <div class="control-group">
+            <div class="control-row">
+              <label class="control-label" for="photoZoom" data-i18n="zoom">التكبير</label>
+              <span class="control-val" id="photoZoomVal">100%</span>
+            </div>
+            <input type="range" id="photoZoom" min="50" max="300" value="100" />
+          </div>
+          <div class="control-group">
+            <div class="control-row">
+              <label class="control-label" for="photoX" data-i18n="posX">الموضع الأفقي</label>
+              <span class="control-val" id="photoXVal">0</span>
+            </div>
+            <input type="range" id="photoX" min="-100" max="100" value="0" />
+          </div>
+          <div class="control-group">
+            <div class="control-row">
+              <label class="control-label" for="photoY" data-i18n="posY">الموضع العمودي</label>
+              <span class="control-val" id="photoYVal">0</span>
+            </div>
+            <input type="range" id="photoY" min="-100" max="100" value="0" />
+          </div>
+          <div class="control-group">
+            <div class="control-row">
+              <label class="control-label" for="photoRotate" data-i18n="rotation">الدوران</label>
+              <span class="control-val" id="photoRotateVal">0°</span>
+            </div>
+            <input type="range" id="photoRotate" min="-180" max="180" value="0" />
+          </div>
+          <div class="control-divider"></div>
+          <div class="control-group">
+            <div class="control-row">
+              <label class="control-label" for="photoBrightness" data-i18n="brightness">السطوع</label>
+              <span class="control-val" id="photoBrightnessVal">100%</span>
+            </div>
+            <input type="range" id="photoBrightness" min="50" max="150" value="100" />
+          </div>
+          <div class="control-group">
+            <div class="control-row">
+              <label class="control-label" for="photoContrast" data-i18n="contrast">التباين</label>
+              <span class="control-val" id="photoContrastVal">100%</span>
+            </div>
+            <input type="range" id="photoContrast" min="50" max="150" value="100" />
+          </div>
+          <div class="control-group">
+            <div class="control-row">
+              <label class="control-label" for="photoSaturate" data-i18n="saturation">التشبع</label>
+              <span class="control-val" id="photoSaturateVal">100%</span>
+            </div>
+            <input type="range" id="photoSaturate" min="0" max="180" value="100" />
+          </div>
+          <div class="control-group">
+            <div class="control-row">
+              <label class="control-label" for="photoWarmth" data-i18n="warmth">الدفء</label>
+              <span class="control-val" id="photoWarmthVal">0</span>
+            </div>
+            <input type="range" id="photoWarmth" min="-40" max="40" value="0" />
+          </div>
+          <div class="control-group">
+            <div class="control-row">
+              <label class="control-label" for="photoGrayscale" data-i18n="grayscale">أبيض وأسود</label>
+              <span class="control-val" id="photoGrayscaleVal">0%</span>
+            </div>
+            <input type="range" id="photoGrayscale" min="0" max="100" value="0" />
+          </div>
+
+          <div class="control-divider"></div>
+          <div class="ai-enhance-box">
+            <div class="ai-enhance-text">
+              <span class="ai-badge">AI</span>
+              <div>
+                <div class="ai-enhance-title" data-i18n="aiEnhanceTitle">تحسين الصورة بالذكاء الاصطناعي</div>
+                <div class="ai-enhance-desc" data-i18n="aiEnhanceDesc">يضبط الإضاءة والتباين والحدة تلقائيًا لتحسين وضوح الصورة.</div>
+              </div>
+            </div>
+            <button class="secondary-btn ai-btn" id="aiEnhanceBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l1.8 4.7L18.5 8.5l-4.7 1.8L12 15l-1.8-4.7L5.5 8.5l4.7-1.8L12 2z" stroke="currentColor" stroke-width="1.4"/><path d="M18.5 14l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3z" stroke="currentColor" stroke-width="1.2"/></svg>
+              <span data-i18n="aiEnhanceBtn">تحسين ذكي</span>
+            </button>
+            <div class="ai-status" id="aiStatus"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="ghost-btn" id="resetPhotoEdits" type="button" data-i18n="resetEdits">إعادة ضبط</button>
+        <div class="modal-foot-right">
+          <button class="ghost-btn" id="cancelPhotoModal" type="button" data-i18n="cancel">إلغاء</button>
+          <button class="primary-btn" id="savePhotoModal" type="button" data-i18n="savePhoto">حفظ الصورة</button>
+        </div>
+      </div>
     </div>
   </div>
 
