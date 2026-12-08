@@ -70,6 +70,34 @@
       addExperience: 'إضافة خبرة',
       addEducation: 'إضافة تعليم',
       addLanguage: 'إضافة لغة',
+      addCustomSection: 'إضافة فقرة جديدة',
+      customSection: 'فقرة مخصصة',
+      sectionTitle: 'عنوان الفقرة',
+      itemTitle: 'العنوان',
+      itemSubtitle: 'جهة / مكان (اختياري)',
+      itemDate: 'التاريخ (اختياري)',
+      itemDesc: 'الوصف',
+      addSectionItem: 'إضافة عنصر',
+      aiAssistantTitle: 'تحسين السيرة بالذكاء الاصطناعي',
+      aiAssistantHint: 'يقترح ملخصًا مهنيًا، مهارات، نقاط خبرة، وشهادات تدريبية بناءً على المسمى والبيانات الحالية. يمكنك تطبيق الاقتراحات بنقرة.',
+      aiSuggestBtn: 'اقتراح تحسينات',
+      aiClearBtn: 'مسح الاقتراحات',
+      aiNoData: 'أضف المسمى الوظيفي أو بعض المهارات أولًا للحصول على اقتراحات أدق.',
+      aiApplied: 'تم التطبيق.',
+      aiSummary: 'ملخص مقترح',
+      aiSkills: 'مهارات مقترحة',
+      aiBullets: 'نقاط خبرة مقترحة',
+      aiCourses: 'شهادات / دورات مقترحة',
+      aiRoles: 'مهام / مسؤوليات مقترحة',
+      apply: 'تطبيق',
+      add: 'إضافة',
+      translateTitle: 'ترجمة السيرة للإنجليزية',
+      translateHint: 'ينشئ نسخة إنجليزية كاملة من بيانات السيرة الحالية (مع تبديل اتجاه القالب إلى EN). تتم الترجمة تلقائيًا للنصوص، ويمكنك مراجعتها بعد ذلك.',
+      translateBtn: 'إنشاء نسخة إنجليزية',
+      translating: 'جارٍ ترجمة السيرة...',
+      translated: 'تم إنشاء النسخة الإنجليزية. راجع النصوص للتدقيق.',
+      translateError: 'تعذرت الترجمة التلقائية بالكامل. تم تحويل إعدادات اللغة ويمكنك تعديل النصوص يدويًا.',
+      translateNoText: 'لا يوجد نص كافٍ للترجمة.',
       skillsLabel: 'أضف مهارة واضغط Enter',
       skillsHint: 'أضف المهارة وحدد مستواها. يمكنك تغيير طريقة العرض في السيرة.',
       skillDisplayLabel: 'طريقة عرض المستوى',
@@ -223,6 +251,34 @@
       addExperience: 'Add experience',
       addEducation: 'Add education',
       addLanguage: 'Add language',
+      addCustomSection: 'Add custom section',
+      customSection: 'Custom section',
+      sectionTitle: 'Section title',
+      itemTitle: 'Title',
+      itemSubtitle: 'Organization / place (optional)',
+      itemDate: 'Date (optional)',
+      itemDesc: 'Description',
+      addSectionItem: 'Add item',
+      aiAssistantTitle: 'AI resume improvements',
+      aiAssistantHint: 'Suggests a professional summary, skills, experience bullets, and training courses based on your title and current data. Apply suggestions with one click.',
+      aiSuggestBtn: 'Suggest improvements',
+      aiClearBtn: 'Clear suggestions',
+      aiNoData: 'Add a job title or some skills first for better suggestions.',
+      aiApplied: 'Applied.',
+      aiSummary: 'Suggested summary',
+      aiSkills: 'Suggested skills',
+      aiBullets: 'Suggested experience bullets',
+      aiCourses: 'Suggested certifications / courses',
+      aiRoles: 'Suggested responsibilities',
+      apply: 'Apply',
+      add: 'Add',
+      translateTitle: 'Translate resume to English',
+      translateHint: 'Creates a full English version of the current resume data (and switches resume direction to EN). Text is translated automatically; review afterwards.',
+      translateBtn: 'Create English version',
+      translating: 'Translating resume...',
+      translated: 'English version created. Please review the text.',
+      translateError: 'Automatic translation did not fully complete. Language settings were switched; you can edit text manually.',
+      translateNoText: 'Not enough text to translate.',
       skillsLabel: 'Type a skill and press Enter',
       skillsHint: 'Add a skill and set its level. You can change how levels appear in the resume.',
       skillDisplayLabel: 'Level display',
@@ -365,6 +421,7 @@
         { id: uid(), name: 'العربية', level: 'اللغة الأم' },
         { id: uid(), name: 'الإنجليزية', level: 'متقدم' }
       ],
+      customSections: [],
       sectionOrder: ['summary','experience','education','skills','languages'],
       settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'ar', font: 'Cairo', showPhoto: true, fontSize: 'm', lineHeight: 'normal', margin: 'normal', photoSize: 'm', photoShape: 'circle', headingCase: 'normal', skillDisplay: 'tags' }
     };
@@ -400,6 +457,7 @@
         { id: uid(), name: 'Arabic', level: 'Native' },
         { id: uid(), name: 'English', level: 'Professional' }
       ],
+      customSections: [],
       sectionOrder: ['summary','experience','education','skills','languages'],
       settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'en', font: 'Inter', showPhoto: true, fontSize: 'm', lineHeight: 'normal', margin: 'normal', photoSize: 'm', photoShape: 'circle', headingCase: 'normal', skillDisplay: 'tags' }
     };
@@ -416,8 +474,8 @@
     } catch { return null; }
   }
 
-  let state = normalize(load() || defaultData());
   let uiLang = localStorage.getItem('cv_builder_ui_lang') || 'ar';
+  let state = normalize(load() || defaultData());
   let saveTimer = null;
   let zoom = 1;
 
@@ -620,6 +678,83 @@
     `).join('');
   }
 
+  function renderCustomSections() {
+    const wrap = document.getElementById('customSectionsContainer');
+    if (!wrap) return;
+    wrap.innerHTML = (state.customSections || []).map((sec, sIdx) => {
+      const sectionKey = 'custom:' + sec.id;
+      return `
+      <section class="form-section" data-section="${esc(sectionKey)}">
+        <div class="section-head-row">
+          <button class="section-head" type="button">
+            <span class="section-head-left">
+              <span class="section-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 6h14M5 12h14M5 18h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              <span class="section-title">${esc(sec.title || t('customSection'))}</span>
+            </span>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div class="section-reorder">
+            <button class="icon-action" type="button" data-move-section="${esc(sectionKey)}" data-dir="up" title="${t('moveUp')}">↑</button>
+            <button class="icon-action" type="button" data-move-section="${esc(sectionKey)}" data-dir="down" title="${t('moveDown')}">↓</button>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="custom-sec-top">
+            <label class="field full" style="margin:0;">
+              <span>${t('sectionTitle')}</span>
+              <input type="text" data-custom-title="${sec.id}" value="${esc(sec.title || '')}" placeholder="${esc(t('customSection'))}" />
+            </label>
+            <button class="icon-action danger" type="button" data-action="custom-sec-del" data-id="${sec.id}" title="${t('remove')}" style="margin-top:22px;">✕</button>
+          </div>
+          <div class="items-list" style="margin-top:14px;">
+            ${(sec.items || []).map((item, idx) => `
+              <div class="item-card" data-id="${item.id}">
+                <div class="item-card-head">
+                  <span class="item-card-title">${t('customSection')} ${idx + 1}</span>
+                  <div class="item-actions">
+                    <button class="icon-action" data-action="custom-item-up" data-sec="${sec.id}" data-id="${item.id}" title="${t('moveUp')}" ${idx===0?'disabled':''} style="${idx===0?'opacity:.35;pointer-events:none':''}">↑</button>
+                    <button class="icon-action" data-action="custom-item-down" data-sec="${sec.id}" data-id="${item.id}" title="${t('moveDown')}" ${idx===(sec.items.length-1)?'disabled':''} style="${idx===(sec.items.length-1)?'opacity:.35;pointer-events:none':''}">↓</button>
+                    <button class="icon-action danger" data-action="custom-item-del" data-sec="${sec.id}" data-id="${item.id}" title="${t('remove')}">✕</button>
+                  </div>
+                </div>
+                <div class="item-grid">
+                  <label class="field">
+                    <span>${t('itemTitle')}</span>
+                    <input type="text" data-custom-item="${sec.id}" data-id="${item.id}" data-key="title" value="${esc(item.title||'')}" />
+                  </label>
+                  <label class="field">
+                    <span>${t('itemSubtitle')}</span>
+                    <input type="text" data-custom-item="${sec.id}" data-id="${item.id}" data-key="subtitle" value="${esc(item.subtitle||'')}" />
+                  </label>
+                  <label class="field">
+                    <span>${t('itemDate')}</span>
+                    <input type="text" data-custom-item="${sec.id}" data-id="${item.id}" data-key="date" value="${esc(item.date||'')}" />
+                  </label>
+                  <div></div>
+                  <label class="field full">
+                    <span>${t('itemDesc')}</span>
+                    <textarea rows="3" data-custom-item="${sec.id}" data-id="${item.id}" data-key="desc">${esc(item.desc||'')}</textarea>
+                  </label>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <button class="add-btn" type="button" data-action="custom-item-add" data-id="${sec.id}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>${t('addSectionItem')}</span>
+          </button>
+        </div>
+      </section>`;
+    }).join('');
+
+    // restore open state (default closed)
+    wrap.querySelectorAll('.section-head').forEach(head => {
+      head.addEventListener('click', () => head.closest('.form-section').classList.toggle('open'));
+    });
+  }
+
   function renderSkills() {
     const wrap = document.getElementById('skillsList');
     const mode = state.settings.skillDisplay || 'tags';
@@ -803,6 +938,25 @@
     const name = esc(p.name || (isAr ? 'اسمك الكامل' : 'Your Name'));
     const title = esc(p.title || (isAr ? 'المسمى الوظيفي' : 'Job Title'));
 
+    const customSectionHtml = (sec) => {
+      const items = (sec.items || []).filter(it => has(it.title) || has(it.subtitle) || has(it.date) || has(it.desc));
+      if (!items.length && !has(sec.title)) return '';
+      const title = esc(sec.title || (uiLang === 'ar' ? 'قسم مخصص' : 'Custom Section'));
+      return `
+      <section class="cv-section">
+        <h3 class="cv-section-title">${title}</h3>
+        ${items.map(it => `
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <div class="cv-entry-role">${esc(it.title || '')}</div>
+              <div class="cv-entry-date">${esc(it.date || '')}</div>
+            </div>
+            ${has(it.subtitle) ? `<div class="cv-entry-place">${esc(it.subtitle)}</div>` : ''}
+            ${has(it.desc) ? `<div class="cv-entry-desc">${formatDesc(it.desc).replace(/^<p class="cv-entry-desc">|<\/p>$/g, '')}</div>` : ''}
+          </div>
+        `).join('')}
+      </section>`;
+    };
     const sectionMap = {
       summary: summarySection,
       experience: expSection,
@@ -810,6 +964,7 @@
       skills: skillsSection,
       languages: langsSection
     };
+    (state.customSections || []).forEach(sec => { sectionMap['custom:' + sec.id] = customSectionHtml(sec); });
     const order = getSectionOrder();
     const orderedMain = order.map(k => sectionMap[k] || '').join('');
     // modern keeps skills/languages in sidebar, others in main
@@ -893,6 +1048,317 @@
     const r = (num >> 16) & 255, g = (num >> 8) & 255, b = num & 255;
     const mix = (c) => Math.round(c + (255 - c) * 0.88);
     return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
+  }
+
+  // ---------- AI SUGGESTIONS ----------
+  function detectRoleKey() {
+    const text = [
+      state.personal.title, state.personal.summary,
+      ...state.skills.map(s=>s.name),
+      ...state.experience.map(e => `${e.role} ${e.desc}`)
+    ].join(' ').toLowerCase();
+    const has = (...words) => words.some(w => text.includes(w));
+    if (has('software','developer','programmer','مهندس برمجيات','مطور','برمجة','frontend','backend','full stack','ويب')) return 'software';
+    if (has('accountant','accounting','finance','محاسب','محاسبة','مالية')) return 'accounting';
+    if (has('marketing','marketer','seo','تسويق','مسوق')) return 'marketing';
+    if (has('designer','ui','ux','graphic','مصمم','تصميم')) return 'design';
+    if (has('project manager','pmp','مدير مشاريع','إدارة مشاريع')) return 'pm';
+    if (has('sales','مبيعات','مندوب')) return 'sales';
+    if (has('teacher','instructor','معلم','مدرس','تدريس')) return 'teacher';
+    return 'general';
+  }
+
+  const AI_LIBRARY = {
+    software: {
+      summary: {
+        ar: 'محترف في مجال التقنية بخبرة في تطوير الحلول البرمجية وتحسين الأداء وتجربة المستخدم. أعمل على تحويل المتطلبات إلى منتجات عملية عالية الجودة، مع اهتمام بالتفاصيل والعمل ضمن فرق متعددة التخصصات لتحقيق أهداف العمل.',
+        en: 'Technology professional with experience building software solutions, improving performance, and enhancing user experience. Skilled at turning requirements into high-quality products and collaborating with cross-functional teams to deliver business goals.'
+      },
+      skills: ['JavaScript','TypeScript','React','Node.js','REST APIs','SQL','Git','Problem Solving','Agile'],
+      bullets: {
+        ar: ['طوّرت ميزات جديدة حسّنت تجربة المستخدم ورفعت كفاءة الاستخدام.', 'حسّنت الأداء وقُلّلت زمن الاستجابة من خلال تحسين الكود والبنية.', 'تعاونت مع فريق متعدد التخصصات لتسليم المهام ضمن الوقت المحدد.'],
+        en: ['Developed new features that improved user experience and product efficiency.', 'Optimized performance and reduced response time through code and architecture improvements.', 'Collaborated with a cross-functional team to deliver tasks on schedule.']
+      },
+      courses: ['AWS Cloud Practitioner','Google Project Management','Meta Front-End Developer','Clean Code / Software Architecture']
+    },
+    accounting: {
+      summary: {
+        ar: 'محاسب دقيق ومنظم بخبرة في إعداد التقارير المالية ومتابعة الحسابات والالتزام بالسياسات المحاسبية. أمتلك قدرة على تحليل البيانات المالية ودعم اتخاذ القرار وتحسين دقة السجلات.',
+        en: 'Detail-oriented accounting professional experienced in financial reporting, account reconciliation, and compliance. Strong ability to analyze financial data, support decision-making, and improve record accuracy.'
+      },
+      skills: ['Financial Reporting','Excel','Budgeting','Accounts Payable/Receivable','Reconciliation','VAT','ERP'],
+      bullets: {
+        ar: ['أعددت تقارير مالية دورية ساعدت الإدارة على متابعة الأداء.', 'راجعت القيود والحسابات وقلّلت الأخطاء المحاسبية.', 'ساهمت في تنظيم عمليات الفوترة والتحصيل وتحسين التدفق النقدي.'],
+        en: ['Prepared periodic financial reports to support management performance tracking.', 'Reviewed entries and reconciliations, reducing accounting errors.', 'Streamlined invoicing and collection processes to improve cash flow.']
+      },
+      courses: ['IFRS Fundamentals','Excel for Accounting','VAT / ZATCA Compliance','SAP / ERP Accounting Basics']
+    },
+    marketing: {
+      summary: {
+        ar: 'متخصص تسويق يركز على نمو العلامة التجارية وزيادة التفاعل والمبيعات من خلال حملات مدروسة وتحليل النتائج. أجيد صياغة الرسائل التسويقية والعمل على القنوات الرقمية لتحقيق أهداف measurable.',
+        en: 'Marketing professional focused on brand growth, engagement, and sales through data-informed campaigns. Skilled in messaging, digital channels, and performance analysis to achieve measurable goals.'
+      },
+      skills: ['Digital Marketing','Social Media','SEO','Content Writing','Google Analytics','Campaign Management','Copywriting'],
+      bullets: {
+        ar: ['خططت ونفذت حملات تسويقية ساهمت في زيادة التفاعل.', 'حللت أداء الحملات وحسّنت النتائج بناءً على البيانات.', 'أنشأت محتوى تسويقيًا متوافقًا مع هوية العلامة التجارية.'],
+        en: ['Planned and executed marketing campaigns that increased engagement.', 'Analyzed campaign performance and optimized results based on data.', 'Created brand-aligned marketing content across channels.']
+      },
+      courses: ['Google Digital Marketing','Meta Social Media Marketing','Google Analytics','SEO Fundamentals']
+    },
+    design: {
+      summary: {
+        ar: 'مصمم مبدع يهتم بتصميم تجارب وواجهات واضحة وجذابة تلبي احتياجات المستخدم وأهداف العمل. أمتلك خبرة في تحويل الأفكار إلى تصاميم عملية متناسقة.',
+        en: 'Creative designer focused on clear, engaging interfaces and user-centered experiences. Experienced in turning ideas into practical, consistent designs aligned with business goals.'
+      },
+      skills: ['UI/UX','Figma','Adobe Photoshop','Illustrator','Prototyping','Design Systems','User Research'],
+      bullets: {
+        ar: ['صممت واجهات مستخدم حسّنت وضوح التجربة وسهولة الاستخدام.', 'أنشأت نماذج أولية وشاركت في اختبار الأفكار قبل التنفيذ.', 'حافظت على اتساق الهوية البصرية عبر المواد والتصاميم.'],
+        en: ['Designed user interfaces that improved clarity and usability.', 'Built prototypes and supported idea validation before implementation.', 'Maintained visual consistency across brand materials and product designs.']
+      },
+      courses: ['Google UX Design','Figma UI Design','Design Systems','Adobe Creative Skills']
+    },
+    pm: {
+      summary: {
+        ar: 'مدير مشاريع قادر على التخطيط والتنفيذ والمتابعة لضمان تسليم المشاريع ضمن النطاق والوقت والجودة المطلوبة. أمتلك مهارة في تنسيق الفرق وإدارة المخاطر والتواصل مع أصحاب المصلحة.',
+        en: 'Project manager skilled in planning, execution, and delivery within scope, time, and quality targets. Strong at team coordination, risk management, and stakeholder communication.'
+      },
+      skills: ['Project Planning','Stakeholder Management','Risk Management','Agile/Scrum','Budget Tracking','Reporting','Jira'],
+      bullets: {
+        ar: ['أدرت مشاريع متعددة وضمنّت التسليم وفق الجدول الزمني.', 'نسّقت بين الفرق وأصحاب المصلحة لتقليل العوائق.', 'تابعت المخاطر والميزانية وقدمت تقارير حالة واضحة.'],
+        en: ['Managed multiple projects and ensured on-time delivery.', 'Coordinated teams and stakeholders to remove blockers.', 'Tracked risks and budgets and delivered clear status reporting.']
+      },
+      courses: ['PMP / CAPM Prep','Google Project Management','Agile Scrum Master','Risk Management Fundamentals']
+    },
+    sales: {
+      summary: {
+        ar: 'متخصص مبيعات يركز على بناء علاقات قوية مع العملاء وتحقيق الأهداف البيعية. أجيد فهم احتياج العميل وتقديم حلول مناسبة ترفع رضا العميل والإيرادات.',
+        en: 'Sales professional focused on building strong client relationships and achieving revenue targets. Skilled at understanding customer needs and presenting solutions that improve satisfaction and sales.'
+      },
+      skills: ['Sales Negotiation','CRM','Lead Generation','Customer Relationship','Presentation','Closing'],
+      bullets: {
+        ar: ['حققت أهدافًا بيعية من خلال متابعة العملاء المحتملين.', 'قدمت عروضًا مخصصة بناءً على احتياج العميل.', 'حافظت على علاقات طويلة المدى مع العملاء لزيادة الاحتفاظ.'],
+        en: ['Achieved sales targets through consistent lead follow-up.', 'Delivered tailored offers based on customer needs.', 'Built long-term client relationships to improve retention.']
+      },
+      courses: ['Sales Negotiation','CRM Fundamentals','Customer Success Basics','Business Communication']
+    },
+    teacher: {
+      summary: {
+        ar: 'معلم ملتزم بتقديم تجربة تعليمية واضحة ومحفزة، مع القدرة على تبسيط المفاهيم ومتابعة تقدم المتعلمين. أحرص على تهيئة بيئة تعليمية إيجابية وداعمة.',
+        en: 'Dedicated educator committed to clear, engaging learning experiences. Skilled at simplifying concepts, tracking learner progress, and creating a positive learning environment.'
+      },
+      skills: ['Lesson Planning','Classroom Management','Communication','Assessment','Curriculum Support','Educational Technology'],
+      bullets: {
+        ar: ['خططت دروسًا تفاعلية ساعدت على تحسين فهم الطلاب.', 'قيّمت أداء الطلاب ووفرت تغذية راجعة داعمة.', 'استخدمت أدوات تعليمية رقمية لتعزيز التفاعل.'],
+        en: ['Planned interactive lessons that improved student understanding.', 'Assessed student performance and provided supportive feedback.', 'Used digital learning tools to increase engagement.']
+      },
+      courses: ['Classroom Management','Instructional Design Basics','Google for Education','Assessment Strategies']
+    },
+    general: {
+      summary: {
+        ar: 'محترف طموح يتمتع بقدرة على التعلم السريع والعمل ضمن فريق لتحقيق أهداف المؤسسة. أركز على تطوير مهاراتي وتقديم نتائج عملية عالية الجودة مع الالتزام والانضباط.',
+        en: 'Motivated professional with strong learning ability and teamwork skills. Focused on delivering practical, high-quality results while continuously developing my capabilities.'
+      },
+      skills: ['Communication','Teamwork','Time Management','Problem Solving','Microsoft Office','Adaptability'],
+      bullets: {
+        ar: ['ساهمت في تنفيذ المهام اليومية بكفاءة وجودة عالية.', 'تعاونت مع الفريق لتحقيق الأهداف المطلوبة في الوقت المحدد.', 'طورت أساليب العمل لتحسين الإنتاجية وتقليل الأخطاء.'],
+        en: ['Contributed to daily tasks with efficiency and high quality.', 'Collaborated with the team to meet goals on time.', 'Improved work processes to increase productivity and reduce errors.']
+      },
+      courses: ['Communication Skills','Time Management','Excel Basics','Customer Service / Professional Skills']
+    }
+  };
+
+  function generateAiSuggestions() {
+    const key = detectRoleKey();
+    const lib = AI_LIBRARY[key] || AI_LIBRARY.general;
+    const lang = state.settings.cvLang === 'en' ? 'en' : 'ar';
+    const title = (state.personal.title || '').trim();
+    const hasData = title || state.skills.length || state.experience.length || state.personal.summary;
+    const summary = lib.summary[lang] + (title ? (lang === 'ar' ? ` أستهدف فرص ${title} حيث يمكنني إضافة قيمة واضحة.` : ` Seeking opportunities as ${title} where I can add clear value.`) : '');
+    const skillSuggestions = lib.skills.filter(s => !state.skills.some(x => x.name.toLowerCase() === s.toLowerCase())).slice(0, 8);
+    const bullets = lib.bullets[lang];
+    const courses = lib.courses;
+    const roles = bullets; // reuse as role/responsibility suggestions
+
+    const box = document.getElementById('aiSuggestions');
+    box.innerHTML = `
+      ${!hasData ? `<div class="ai-muted">${esc(t('aiNoData'))}</div>` : ''}
+      <div class="ai-card">
+        <div class="ai-card-head"><div class="ai-card-title">${esc(t('aiSummary'))}</div></div>
+        <div class="ai-card-body">${esc(summary)}</div>
+        <div class="ai-card-actions"><button class="ai-mini-btn" id="aiApplySummary" type="button">${esc(t('apply'))}</button></div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-head"><div class="ai-card-title">${esc(t('aiSkills'))}</div></div>
+        <div class="ai-card-body"><div class="ai-chip-list">${skillSuggestions.map(s=>`<span class="ai-chip">${esc(s)}</span>`).join('') || `<span class="ai-muted">${lang==='ar'?'لا توجد مهارات جديدة مقترحة.':'No new skill suggestions.'}</span>`}</div></div>
+        <div class="ai-card-actions"><button class="ai-mini-btn" id="aiApplySkills" type="button">${esc(t('add'))}</button></div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-head"><div class="ai-card-title">${esc(t('aiBullets'))}</div></div>
+        <div class="ai-card-body"><ul>${bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
+        <div class="ai-card-actions"><button class="ai-mini-btn" id="aiApplyBullets" type="button">${esc(t('apply'))}</button></div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-head"><div class="ai-card-title">${esc(t('aiCourses'))}</div></div>
+        <div class="ai-card-body"><ul>${courses.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
+        <div class="ai-card-actions"><button class="ai-mini-btn" id="aiApplyCourses" type="button">${esc(t('add'))}</button></div>
+      </div>
+    `;
+
+    document.getElementById('aiApplySummary').onclick = () => {
+      state.personal.summary = summary;
+      bindPersonalInputs(); persist(); renderCV();
+    };
+    document.getElementById('aiApplySkills').onclick = () => {
+      skillSuggestions.forEach(name => {
+        if (!state.skills.some(x => x.name.toLowerCase() === name.toLowerCase())) state.skills.push({ id: uid(), name, level: 75 });
+      });
+      renderSkills(); persist(); renderCV();
+    };
+    document.getElementById('aiApplyBullets').onclick = () => {
+      if (!state.experience.length) state.experience.push({ id: uid(), role: title || (lang==='ar'?'المسمى الوظيفي':'Job Title'), company: '', start: '', end: '', desc: '' });
+      const target = state.experience[0];
+      const existing = (target.desc || '').trim();
+      const toAdd = bullets.map(b => (lang==='ar' ? `• ${b}` : `• ${b}`)).join('\n');
+      target.desc = existing ? (existing + '\n' + toAdd) : toAdd;
+      renderExperience(); persist(); renderCV();
+    };
+    document.getElementById('aiApplyCourses').onclick = () => {
+      const secTitle = lang === 'ar' ? 'الشهادات والدورات' : 'Certifications & Courses';
+      let sec = state.customSections.find(s => (s.title || '').trim().toLowerCase() === secTitle.toLowerCase());
+      if (!sec) {
+        sec = { id: uid(), title: secTitle, items: [] };
+        state.customSections.push(sec);
+        const key = 'custom:' + sec.id;
+        if (!state.sectionOrder.includes(key)) state.sectionOrder.push(key);
+      }
+      courses.forEach(c => {
+        if (!(sec.items || []).some(it => (it.title||'').toLowerCase() === c.toLowerCase())) {
+          sec.items.push({ id: uid(), title: c, subtitle: '', date: '', desc: '' });
+        }
+      });
+      renderCustomSections(); applySectionOrder(); persist(); renderCV();
+    };
+  }
+
+  // ---------- TRANSLATION ----------
+  async function translateTextMyMemory(text, source, target) {
+    const q = String(text || '');
+    if (!q.trim()) return q;
+    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q.slice(0, 450)) + '&langpair=' + encodeURIComponent(source + '|' + target);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('translate http');
+    const data = await res.json();
+    const out = data?.responseData?.translatedText;
+    if (typeof out === 'string' && out.trim()) return out;
+    throw new Error('translate empty');
+  }
+
+  async function translateMaybe(text, source, target, cache) {
+    const raw = String(text || '');
+    if (!raw.trim()) return raw;
+    const key = source + '|' + target + '|' + raw;
+    if (cache.has(key)) return cache.get(key);
+    // keep short tokens/emails/urls/phones as-is mostly
+    if (/^[\s\d+().@:/-]+$/.test(raw) || raw.includes('@') || raw.startsWith('http')) {
+      cache.set(key, raw); return raw;
+    }
+    try {
+      // split long text into chunks
+      const chunks = raw.match(/[\s\S]{1,420}(\n|$)/g) || [raw];
+      const out = [];
+      for (const chunk of chunks) {
+        out.push(await translateTextMyMemory(chunk, source, target));
+      }
+      const joined = out.join('');
+      cache.set(key, joined);
+      return joined;
+    } catch {
+      cache.set(key, raw);
+      return raw;
+    }
+  }
+
+  async function translateResumeToEnglish() {
+    const btn = document.getElementById('translateEnBtn');
+    const status = document.getElementById('translateStatus');
+    const setStatus = (msg, err) => { if (status) { status.textContent = msg || ''; status.classList.toggle('error', !!err); } };
+    btn.disabled = true;
+    setStatus(t('translating'));
+
+    const cache = new Map();
+    const src = (state.settings.cvLang === 'en') ? 'en' : 'ar';
+    const dst = 'en';
+    let changed = 0;
+
+    try {
+      // personal
+      for (const k of ['name','title','location','summary']) {
+        const before = state.personal[k] || '';
+        const after = await translateMaybe(before, src, dst, cache);
+        if (after !== before) { state.personal[k] = after; changed++; }
+      }
+      // experience
+      for (const item of state.experience) {
+        for (const k of ['role','company','desc']) {
+          const before = item[k] || '';
+          const after = await translateMaybe(before, src, dst, cache);
+          if (after !== before) { item[k] = after; changed++; }
+        }
+        if (/حتى الآن/.test(item.end || '')) { item.end = 'Present'; changed++; }
+      }
+      // education
+      for (const item of state.education) {
+        for (const k of ['degree','school','notes']) {
+          const before = item[k] || '';
+          const after = await translateMaybe(before, src, dst, cache);
+          if (after !== before) { item[k] = after; changed++; }
+        }
+      }
+      // skills
+      for (const item of state.skills) {
+        const before = item.name || '';
+        const after = await translateMaybe(before, src, dst, cache);
+        if (after !== before) { item.name = after; changed++; }
+      }
+      // languages
+      for (const item of state.languages) {
+        for (const k of ['name','level']) {
+          const before = item[k] || '';
+          const after = await translateMaybe(before, src, dst, cache);
+          if (after !== before) { item[k] = after; changed++; }
+        }
+      }
+      // custom sections
+      for (const sec of state.customSections || []) {
+        const bt = sec.title || '';
+        const at = await translateMaybe(bt, src, dst, cache);
+        if (at !== bt) { sec.title = at; changed++; }
+        for (const item of (sec.items || [])) {
+          for (const k of ['title','subtitle','date','desc']) {
+            const before = item[k] || '';
+            const after = await translateMaybe(before, src, dst, cache);
+            if (after !== before) { item[k] = after; changed++; }
+          }
+        }
+      }
+
+      state.settings.cvLang = 'en';
+      if (state.settings.font === 'Cairo' || state.settings.font === 'Tajawal' || state.settings.font === 'IBM Plex Sans Arabic') {
+        state.settings.font = 'Inter';
+      }
+      persist();
+      renderAll();
+      setStatus(changed ? t('translated') : t('translateNoText'));
+    } catch (err) {
+      console.error(err);
+      state.settings.cvLang = 'en';
+      state.settings.font = 'Inter';
+      persist();
+      renderAll();
+      setStatus(t('translateError'), true);
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   // ---------- PREVIEW SCALING ----------
@@ -1061,6 +1527,24 @@
       renderCV();
       focusLast('#languagesList input');
     });
+
+    document.getElementById('addCustomSectionBtn').addEventListener('click', () => {
+      const sec = { id: uid(), title: t('customSection'), items: [{ id: uid(), title: '', subtitle: '', date: '', desc: '' }] };
+      state.customSections.push(sec);
+      state.sectionOrder = getSectionOrder();
+      state.sectionOrder.push('custom:' + sec.id);
+      renderCustomSections();
+      applySectionOrder();
+      persist();
+      renderCV();
+    });
+
+    document.getElementById('customSectionsContainer').addEventListener('input', onCustomSectionInput);
+    document.getElementById('customSectionsContainer').addEventListener('click', onCustomSectionClick);
+
+    document.getElementById('aiSuggestBtn').addEventListener('click', generateAiSuggestions);
+    document.getElementById('aiClearBtn').addEventListener('click', () => { document.getElementById('aiSuggestions').innerHTML = ''; });
+    document.getElementById('translateEnBtn').addEventListener('click', translateResumeToEnglish);
 
     // delegated list events
     document.getElementById('experienceList').addEventListener('input', onExpInput);
@@ -1286,6 +1770,67 @@
     if (action === 'lang-up' && idx > 0) state.languages.splice(idx - 1, 0, state.languages.splice(idx, 1)[0]);
     if (action === 'lang-down' && idx < state.languages.length - 1) state.languages.splice(idx + 1, 0, state.languages.splice(idx, 1)[0]);
     renderLanguages();
+    persist();
+    renderCV();
+  }
+
+  function onCustomSectionInput(e) {
+    const titleEl = e.target.closest('[data-custom-title]');
+    if (titleEl) {
+      const sec = state.customSections.find(s => s.id === titleEl.getAttribute('data-custom-title'));
+      if (!sec) return;
+      sec.title = titleEl.value;
+      const headTitle = titleEl.closest('.form-section')?.querySelector('.section-title');
+      if (headTitle) headTitle.textContent = sec.title || t('customSection');
+      persist();
+      renderCV();
+      return;
+    }
+    const itemEl = e.target.closest('[data-custom-item]');
+    if (!itemEl) return;
+    const sec = state.customSections.find(s => s.id === itemEl.getAttribute('data-custom-item'));
+    if (!sec) return;
+    const item = (sec.items || []).find(i => i.id === itemEl.getAttribute('data-id'));
+    if (!item) return;
+    item[itemEl.getAttribute('data-key')] = itemEl.value;
+    persist();
+    renderCV();
+  }
+
+  function onCustomSectionClick(e) {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.getAttribute('data-action');
+    const secId = btn.getAttribute('data-id') || btn.getAttribute('data-sec');
+    const secIdx = state.customSections.findIndex(s => s.id === (btn.getAttribute('data-sec') || btn.getAttribute('data-id')));
+    if (secIdx < 0) return;
+    const sec = state.customSections[secIdx];
+
+    if (action === 'custom-sec-del') {
+      state.customSections.splice(secIdx, 1);
+      state.sectionOrder = (state.sectionOrder || []).filter(k => k !== 'custom:' + secId);
+      renderCustomSections();
+      applySectionOrder();
+      persist();
+      renderCV();
+      return;
+    }
+    if (action === 'custom-item-add') {
+      sec.items.push({ id: uid(), title: '', subtitle: '', date: '', desc: '' });
+      renderCustomSections();
+      applySectionOrder();
+      persist();
+      renderCV();
+      return;
+    }
+    const itemId = btn.getAttribute('data-id');
+    const idx = (sec.items || []).findIndex(i => i.id === itemId);
+    if (idx < 0) return;
+    if (action === 'custom-item-del') sec.items.splice(idx, 1);
+    if (action === 'custom-item-up' && idx > 0) sec.items.splice(idx - 1, 0, sec.items.splice(idx, 1)[0]);
+    if (action === 'custom-item-down' && idx < sec.items.length - 1) sec.items.splice(idx + 1, 0, sec.items.splice(idx, 1)[0]);
+    renderCustomSections();
+    applySectionOrder();
     persist();
     renderCV();
   }
@@ -1836,16 +2381,29 @@
         year: String(x?.year ?? x?.date ?? x?.graduation ?? x?.endDate ?? x?.end ?? '').trim(),
         notes: String(x?.notes ?? x?.note ?? x?.description ?? x?.grade ?? '').trim()
       })) : d.education,
-      skills: normalizeSkills(skillsRaw, d.skills),
+      skills: (skillsRaw !== undefined && skillsRaw !== null) ? normalizeSkills(skillsRaw, []) : d.skills,
       languages: languagesRaw ? languagesRaw.map(x => ({
         id: x?.id || uid(),
         name: String((typeof x === 'string' ? x : (x?.name ?? x?.language ?? x?.label ?? ''))).trim(),
         level: String((typeof x === 'string' ? '' : (x?.level ?? x?.proficiency ?? x?.fluency ?? x?.value ?? ''))).trim()
-      })).filter(x => x.name || x.level) : d.languages,
+      })).filter(x => x.name || x.level) : (data.languages !== undefined ? [] : d.languages),
+      customSections: Array.isArray(data.customSections) ? data.customSections.map(sec => ({
+        id: sec?.id || uid(),
+        title: String(sec?.title ?? sec?.name ?? sec?.heading ?? (uiLang === 'ar' ? 'قسم مخصص' : 'Custom Section')).trim(),
+        items: Array.isArray(sec?.items) ? sec.items.map(it => ({
+          id: it?.id || uid(),
+          title: String(it?.title ?? it?.name ?? it?.label ?? it?.role ?? '').trim(),
+          subtitle: String(it?.subtitle ?? it?.place ?? it?.company ?? it?.issuer ?? '').trim(),
+          date: String(it?.date ?? it?.year ?? it?.period ?? '').trim(),
+          desc: String(it?.desc ?? it?.description ?? it?.summary ?? it?.text ?? '').trim()
+        })) : (typeof sec?.content === 'string' ? [{id:uid(), title:'', subtitle:'', date:'', desc:String(sec.content)}] : [])
+      })) : (Array.isArray(d.customSections) ? d.customSections : []),
       sectionOrder: (() => {
         const def = ['summary','experience','education','skills','languages'];
         const raw = data.sectionOrder ?? data.order ?? s.sectionOrder;
-        const arr = Array.isArray(raw) ? raw.filter(x => def.includes(x)) : [];
+        let arr = Array.isArray(raw) ? raw.filter(x => typeof x === 'string') : [];
+        // keep known keys only (customs resolved after object built)
+        arr = arr.filter(x => def.includes(x) || x.startsWith('custom:'));
         def.forEach(k => { if (!arr.includes(k)) arr.push(k); });
         return arr;
       })(),
@@ -1943,25 +2501,29 @@
 
   function getSectionOrder() {
     const def = ['summary','experience','education','skills','languages'];
-    const arr = Array.isArray(state.sectionOrder) ? state.sectionOrder.filter(x => def.includes(x)) : [];
+    const customKeys = (state.customSections || []).map(s => 'custom:' + s.id);
+    let arr = Array.isArray(state.sectionOrder) ? state.sectionOrder.filter(x => typeof x === 'string') : [];
+    arr = arr.filter(x => def.includes(x) || customKeys.includes(x));
     def.forEach(k => { if (!arr.includes(k)) arr.push(k); });
+    customKeys.forEach(k => { if (!arr.includes(k)) arr.push(k); });
     state.sectionOrder = arr;
     return arr;
   }
 
   function applySectionOrder() {
     const container = document.getElementById('panelContent');
+    const anchor = document.getElementById('customSectionsContainer');
     const order = getSectionOrder();
     order.forEach(key => {
-      const el = container.querySelector(`.form-section[data-section="${key}"]`);
-      if (el) container.appendChild(el);
+      const el = container.querySelector(`[data-section="${CSS.escape(key)}"]`);
+      if (el && anchor) container.insertBefore(el, anchor);
+      else if (el) container.appendChild(el);
     });
-    // update disabled states
     order.forEach((key, idx) => {
-      const up = container.querySelector(`[data-move-section="${key}"][data-dir="up"]`);
-      const down = container.querySelector(`[data-move-section="${key}"][data-dir="down"]`);
-      if (up) up.style.opacity = idx === 0 ? '.35' : '';
-      if (down) down.style.opacity = idx === order.length - 1 ? '.35' : '';
+      const up = container.querySelector(`[data-move-section="${CSS.escape(key)}"][data-dir="up"]`);
+      const down = container.querySelector(`[data-move-section="${CSS.escape(key)}"][data-dir="down"]`);
+      if (up) { up.style.opacity = idx === 0 ? '.35' : ''; up.style.pointerEvents = idx === 0 ? 'none' : ''; }
+      if (down) { down.style.opacity = idx === order.length - 1 ? '.35' : ''; down.style.pointerEvents = idx === order.length - 1 ? 'none' : ''; }
     });
   }
 
@@ -1972,6 +2534,7 @@
     renderEducation();
     renderSkills();
     renderLanguages();
+    renderCustomSections();
     syncDesignControls();
     applySectionOrder();
     renderCV();

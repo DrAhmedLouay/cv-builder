@@ -359,6 +359,58 @@
               </button>
             </div>
           </section>
+
+          <div id="customSectionsContainer"></div>
+
+          <div class="custom-section-actions">
+            <button class="add-btn" id="addCustomSectionBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span data-i18n="addCustomSection">إضافة فقرة جديدة</span>
+            </button>
+          </div>
+
+          <section class="form-section" data-section="ai">
+            <div class="section-head-row">
+              <button class="section-head" type="button">
+                <span class="section-head-left">
+                  <span class="section-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l1.8 4.7L18.5 8.5l-4.7 1.8L12 15l-1.8-4.7L5.5 8.5l4.7-1.8L12 2z" stroke="currentColor" stroke-width="1.4"/><path d="M18.5 14l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3z" stroke="currentColor" stroke-width="1.2"/></svg>
+                  </span>
+                  <span class="section-title" data-i18n="aiAssistantTitle">تحسين السيرة بالذكاء الاصطناعي</span>
+                </span>
+                <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <div class="section-body">
+              <p class="field-hint" style="margin-top:0;margin-bottom:14px;" data-i18n="aiAssistantHint">يقترح ملخصًا مهنيًا، مهارات، نقاط خبرة، وشهادات تدريبية بناءً على المسمى والبيانات الحالية. يمكنك تطبيق الاقتراحات بنقرة.</p>
+              <div class="ai-actions-row">
+                <button class="secondary-btn" id="aiSuggestBtn" type="button" data-i18n="aiSuggestBtn">اقتراح تحسينات</button>
+                <button class="ghost-btn" id="aiClearBtn" type="button" data-i18n="aiClearBtn">مسح الاقتراحات</button>
+              </div>
+              <div id="aiSuggestions" class="ai-suggestions"></div>
+            </div>
+          </section>
+
+          <section class="form-section" data-section="translate">
+            <div class="section-head-row">
+              <button class="section-head" type="button">
+                <span class="section-head-left">
+                  <span class="section-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M4 12h16M12 4c2.5 2.5 4 5 4 8s-1.5 5.5-4 8c-2.5-2.5-4-5-4-8s1.5-5.5 4-8z" stroke="currentColor" stroke-width="1.2"/><path d="M8 8l8 8M16 8l-8 8" stroke="currentColor" stroke-width="1.2" opacity=".35"/></svg>
+                  </span>
+                  <span class="section-title" data-i18n="translateTitle">ترجمة السيرة للإنجليزية</span>
+                </span>
+                <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <div class="section-body">
+              <p class="field-hint" style="margin-top:0;margin-bottom:14px;" data-i18n="translateHint">ينشئ نسخة إنجليزية كاملة من بيانات السيرة الحالية (مع تبديل اتجاه القالب إلى EN). تتم الترجمة تلقائيًا للنصوص، ويمكنك مراجعتها بعد ذلك.</p>
+              <div class="ai-actions-row">
+                <button class="secondary-btn" id="translateEnBtn" type="button" data-i18n="translateBtn">إنشاء نسخة إنجليزية</button>
+              </div>
+              <div id="translateStatus" class="ai-status"></div>
+            </div>
+          </section>
         </div>
 
         <!-- DESIGN PANEL -->
