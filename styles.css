@@ -1386,3 +1386,157 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media print {
   .modal-overlay { display: none !important; }
 }
+
+/* ============ SKILLS EDITOR ============ */
+.skills-list { display: flex; flex-direction: column; gap: 10px; }
+.skill-row {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-alt);
+  padding: 12px;
+}
+.skill-row-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.skill-name-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d7e1dd;
+  border-radius: 10px;
+  outline: none;
+}
+.skill-name-input:focus {
+  border-color: #7fb5a7;
+  box-shadow: 0 0 0 3px rgba(31,111,92,.08);
+}
+.skill-row-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.skill-level-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.skill-level-row.muted-row { opacity: .55; }
+.skill-range {
+  flex: 1;
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #dbe5e2;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+.skill-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px #b7ccc6, 0 2px 5px rgba(0,0,0,.15);
+  cursor: pointer;
+}
+.skill-range::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px #b7ccc6, 0 2px 5px rgba(0,0,0,.15);
+  cursor: pointer;
+}
+.skill-level-val {
+  min-width: 42px;
+  text-align: end;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.skill-add-row { display: flex; gap: 10px; margin-top: 14px; }
+.skill-add-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 13px;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fbfcfc;
+  border: 1px solid #d7e1dd;
+  border-radius: 10px;
+  outline: none;
+}
+.skill-add-input:focus { border-color: #7fb5a7; box-shadow: 0 0 0 3px rgba(31,111,92,.08); background: #fff; }
+
+/* ============ CV SKILL LEVELS ============ */
+.cv-skill-list { display: flex; flex-direction: column; gap: 10px; }
+.cv-skill-item { min-width: 0; }
+.cv-skill-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+.cv-skill-name { font-size: 9.5pt; font-weight: 600; color: #22302d; }
+.cv-skill-level-label { font-size: 8.5pt; color: var(--cv-muted); font-variant-numeric: tabular-nums; }
+.cv-skill-visual { display: flex; align-items: center; gap: 10px; }
+.cv-skill-meter {
+  flex: 1;
+  height: 7px;
+  background: #e6ecea;
+  border-radius: 999px;
+  overflow: hidden;
+  min-width: 0;
+}
+.cv-skill-meter-fill {
+  height: 100%;
+  background: var(--cv-accent);
+  border-radius: 999px;
+  min-width: 0;
+}
+.cv-skill-pct {
+  min-width: 34px;
+  text-align: end;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--cv-muted);
+  font-variant-numeric: tabular-nums;
+}
+.cv-skill-stars, .cv-skill-dots { display: inline-flex; align-items: center; gap: 4px; }
+.cv-skill-stars span {
+  font-size: 12pt;
+  line-height: 1;
+  color: #d5dddb;
+}
+.cv-skill-stars span.on { color: var(--cv-accent); }
+.cv-skill-dots span {
+  width: 10px; height: 10px;
+  border-radius: 999px;
+  background: #d8e2df;
+  display: inline-block;
+}
+.cv-skill-dots span.on { background: var(--cv-accent); }
+
+/* Modern sidebar skill levels */
+.cv-modern .cv-skill-name { color: #fff; }
+.cv-modern .cv-skill-level-label { color: rgba(255,255,255,.75); }
+.cv-modern .cv-skill-meter { background: rgba(255,255,255,.22); }
+.cv-modern .cv-skill-meter-fill { background: #fff; }
+.cv-modern .cv-skill-pct { color: rgba(255,255,255,.82); }
+.cv-modern .cv-skill-stars span { color: rgba(255,255,255,.28); }
+.cv-modern .cv-skill-stars span.on { color: #fff; }
+.cv-modern .cv-skill-dots span { background: rgba(255,255,255,.25); }
+.cv-modern .cv-skill-dots span.on { background: #fff; }
+.cv-skill-list-side .cv-skill-item { margin-bottom: 2px; }
+
+@media (max-width: 560px) {
+  .skill-row-top { flex-wrap: wrap; }
+  .skill-row-actions { margin-inline-start: auto; }
+  .skill-add-row { flex-direction: column; }
+}

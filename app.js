@@ -71,7 +71,14 @@
       addEducation: 'إضافة تعليم',
       addLanguage: 'إضافة لغة',
       skillsLabel: 'أضف مهارة واضغط Enter',
-      skillsHint: 'افصل بين المهارات بالضغط على Enter بعد كل مهارة.',
+      skillsHint: 'أضف المهارة وحدد مستواها. يمكنك تغيير طريقة العرض في السيرة.',
+      skillDisplayLabel: 'طريقة عرض المستوى',
+      skillTags: 'بدون مستوى',
+      skillBars: 'خطوط',
+      skillPercent: 'نسبة %',
+      skillStars: 'نجوم',
+      skillDots: 'نقاط',
+      addSkill: 'إضافة',
       templateLabel: 'النموذج',
       tplClassic: 'كلاسيكي',
       tplModern: 'عصري',
@@ -217,7 +224,14 @@
       addEducation: 'Add education',
       addLanguage: 'Add language',
       skillsLabel: 'Type a skill and press Enter',
-      skillsHint: 'Press Enter after each skill to add it.',
+      skillsHint: 'Add a skill and set its level. You can change how levels appear in the resume.',
+      skillDisplayLabel: 'Level display',
+      skillTags: 'No level',
+      skillBars: 'Bars',
+      skillPercent: 'Percent',
+      skillStars: 'Stars',
+      skillDots: 'Dots',
+      addSkill: 'Add',
       templateLabel: 'Template',
       tplClassic: 'Classic',
       tplModern: 'Modern',
@@ -339,12 +353,19 @@
       education: [
         { id: uid(), degree: 'بكالوريوس علوم الحاسب', school: 'جامعة الملك سعود', year: '2019', notes: 'تقدير جيد جدًا' }
       ],
-      skills: ['JavaScript', 'React', 'Node.js', 'SQL', 'Git', 'حل المشكلات'],
+      skills: [
+        { id: uid(), name: 'JavaScript', level: 90 },
+        { id: uid(), name: 'React', level: 85 },
+        { id: uid(), name: 'Node.js', level: 80 },
+        { id: uid(), name: 'SQL', level: 75 },
+        { id: uid(), name: 'Git', level: 85 },
+        { id: uid(), name: 'حل المشكلات', level: 90 }
+      ],
       languages: [
         { id: uid(), name: 'العربية', level: 'اللغة الأم' },
         { id: uid(), name: 'الإنجليزية', level: 'متقدم' }
       ],
-      settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'ar', font: 'Cairo', showPhoto: true, fontSize: 'm', lineHeight: 'normal', margin: 'normal', photoSize: 'm', photoShape: 'circle', headingCase: 'normal' }
+      settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'ar', font: 'Cairo', showPhoto: true, fontSize: 'm', lineHeight: 'normal', margin: 'normal', photoSize: 'm', photoShape: 'circle', headingCase: 'normal', skillDisplay: 'tags' }
     };
     const sampleEn = {
       personal: {
@@ -366,12 +387,19 @@
       education: [
         { id: uid(), degree: 'B.Sc. Computer Science', school: 'King Saud University', year: '2019', notes: 'Very Good' }
       ],
-      skills: ['JavaScript', 'React', 'Node.js', 'SQL', 'Git', 'Problem Solving'],
+      skills: [
+        { id: uid(), name: 'JavaScript', level: 90 },
+        { id: uid(), name: 'React', level: 85 },
+        { id: uid(), name: 'Node.js', level: 80 },
+        { id: uid(), name: 'SQL', level: 75 },
+        { id: uid(), name: 'Git', level: 85 },
+        { id: uid(), name: 'Problem Solving', level: 90 }
+      ],
       languages: [
         { id: uid(), name: 'Arabic', level: 'Native' },
         { id: uid(), name: 'English', level: 'Professional' }
       ],
-      settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'en', font: 'Inter', showPhoto: true, fontSize: 'm', lineHeight: 'normal', margin: 'normal', photoSize: 'm', photoShape: 'circle', headingCase: 'normal' }
+      settings: { template: 'classic', accent: '#1f6f5c', cvLang: 'en', font: 'Inter', showPhoto: true, fontSize: 'm', lineHeight: 'normal', margin: 'normal', photoSize: 'm', photoShape: 'circle', headingCase: 'normal', skillDisplay: 'tags' }
     };
     return lang === 'en' ? sampleEn : sampleAr;
   }
@@ -589,13 +617,26 @@
   }
 
   function renderSkills() {
-    const wrap = document.getElementById('skillsChips');
-    wrap.innerHTML = state.skills.map((skill, idx) => `
-      <span class="chip">
-        <span>${esc(skill)}</span>
-        <button type="button" class="chip-remove" data-skill-del="${idx}" aria-label="Remove">×</button>
-      </span>
-    `).join('');
+    const wrap = document.getElementById('skillsList');
+    const mode = state.settings.skillDisplay || 'tags';
+    wrap.innerHTML = state.skills.map((skill, idx) => {
+      const level = clamp(Number(skill.level ?? 80), 0, 100);
+      return `
+      <div class="skill-row" data-skill-id="${skill.id}">
+        <div class="skill-row-top">
+          <input type="text" class="skill-name-input" data-skill-name="${skill.id}" value="${esc(skill.name)}" placeholder="${esc(t('phSkill'))}" />
+          <div class="skill-row-actions">
+            <button class="icon-action" data-action="skill-up" data-id="${skill.id}" title="${t('moveUp')}" ${idx===0?'disabled':''} style="${idx===0?'opacity:.35;pointer-events:none':''}">↑</button>
+            <button class="icon-action" data-action="skill-down" data-id="${skill.id}" title="${t('moveDown')}" ${idx===state.skills.length-1?'disabled':''} style="${idx===state.skills.length-1?'opacity:.35;pointer-events:none':''}">↓</button>
+            <button class="icon-action danger" data-action="skill-del" data-id="${skill.id}" title="${t('remove')}">✕</button>
+          </div>
+        </div>
+        <div class="skill-level-row ${mode === 'tags' ? 'muted-row' : ''}">
+          <input type="range" class="skill-range" data-skill-level="${skill.id}" min="0" max="100" step="5" value="${level}" />
+          <span class="skill-level-val">${level}%</span>
+        </div>
+      </div>`;
+    }).join('');
   }
 
   // ---------- RENDER: CV PREVIEW ----------
@@ -702,13 +743,41 @@
       </section>
     ` : '';
 
-    const skillItems = state.skills.filter(has);
+    const skillItems = state.skills.filter(sk => has(sk.name));
+    const skillMode = s.skillDisplay || 'tags';
+    const renderSkillVisual = (level) => {
+      const pct = clamp(Number(level || 0), 0, 100);
+      if (skillMode === 'bars') {
+        return `<div class="cv-skill-meter"><div class="cv-skill-meter-fill" style="width:${pct}%"></div></div>`;
+      }
+      if (skillMode === 'percent') {
+        return `<div class="cv-skill-meter"><div class="cv-skill-meter-fill" style="width:${pct}%"></div></div><span class="cv-skill-pct">${pct}%</span>`;
+      }
+      if (skillMode === 'stars') {
+        const stars = Math.round(pct / 20);
+        return `<div class="cv-skill-stars" aria-label="${pct}%">${[1,2,3,4,5].map(i => `<span class="${i<=stars?'on':''}">★</span>`).join('')}</div>`;
+      }
+      if (skillMode === 'dots') {
+        const dots = Math.round(pct / 20);
+        return `<div class="cv-skill-dots" aria-label="${pct}%">${[1,2,3,4,5].map(i => `<span class="${i<=dots?'on':''}"></span>`).join('')}</div>`;
+      }
+      return '';
+    };
     const skillsSection = skillItems.length ? `
       <section class="cv-section">
         <h3 class="cv-section-title">${esc(L.secSkills)}</h3>
-        <div class="cv-skills">
-          ${skillItems.map(sk => `<span class="cv-skill">${esc(sk)}</span>`).join('')}
-        </div>
+        ${skillMode === 'tags'
+          ? `<div class="cv-skills">${skillItems.map(sk => `<span class="cv-skill">${esc(sk.name)}</span>`).join('')}</div>`
+          : `<div class="cv-skill-list ${skillMode === 'percent' ? 'is-percent' : ''}">
+              ${skillItems.map(sk => `
+                <div class="cv-skill-item">
+                  <div class="cv-skill-item-head">
+                    <span class="cv-skill-name">${esc(sk.name)}</span>
+                    ${skillMode === 'percent' ? '' : `<span class="cv-skill-level-label">${clamp(Number(sk.level||0),0,100)}%</span>`}
+                  </div>
+                  <div class="cv-skill-visual">${renderSkillVisual(sk.level)}</div>
+                </div>`).join('')}
+            </div>`}
       </section>
     ` : '';
 
@@ -745,7 +814,18 @@
             ${skillItems.length ? `
               <div class="cv-side-section">
                 <h3 class="cv-side-title">${esc(L.secSkills)}</h3>
-                <div class="cv-skills">${skillItems.map(sk => `<span class="cv-skill">${esc(sk)}</span>`).join('')}</div>
+                ${skillMode === 'tags'
+                  ? `<div class="cv-skills">${skillItems.map(sk => `<span class="cv-skill">${esc(sk.name)}</span>`).join('')}</div>`
+                  : `<div class="cv-skill-list cv-skill-list-side ${skillMode === 'percent' ? 'is-percent' : ''}">
+                      ${skillItems.map(sk => `
+                        <div class="cv-skill-item">
+                          <div class="cv-skill-item-head">
+                            <span class="cv-skill-name">${esc(sk.name)}</span>
+                            ${(skillMode === 'percent') ? '' : `<span class="cv-skill-level-label">${clamp(Number(sk.level||0),0,100)}%</span>`}
+                          </div>
+                          <div class="cv-skill-visual">${renderSkillVisual(sk.level)}</div>
+                        </div>`).join('')}
+                    </div>`}
               </div>` : ''}
             ${langItems.length ? `
               <div class="cv-side-section">
@@ -958,36 +1038,58 @@
 
     // skills
     const skillInput = document.getElementById('skillInput');
-    skillInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ',') {
-        e.preventDefault();
-        const val = skillInput.value.trim().replace(/,$/, '');
-        if (!val) return;
-        if (!state.skills.includes(val)) state.skills.push(val);
-        skillInput.value = '';
-        renderSkills();
-        persist();
-        renderCV();
+    const addSkill = () => {
+      const val = skillInput.value.trim().replace(/,$/, '');
+      if (!val) return;
+      if (!state.skills.some(s => s.name.toLowerCase() === val.toLowerCase())) {
+        state.skills.push({ id: uid(), name: val, level: 80 });
       }
-      if (e.key === 'Backspace' && !skillInput.value && state.skills.length) {
-        state.skills.pop();
-        renderSkills();
-        persist();
-        renderCV();
-      }
-    });
-    document.getElementById('skillsChips').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-skill-del]');
-      if (!btn) return;
-      const idx = Number(btn.getAttribute('data-skill-del'));
-      state.skills.splice(idx, 1);
+      skillInput.value = '';
       renderSkills();
       persist();
       renderCV();
+    };
+    document.getElementById('addSkillBtn').addEventListener('click', addSkill);
+    skillInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        addSkill();
+      }
     });
-    document.querySelector('.skills-input-wrap').addEventListener('click', (e) => {
-      if (e.target.closest('.chip-remove')) return;
-      skillInput.focus();
+    document.getElementById('skillsList').addEventListener('input', (e) => {
+      const nameEl = e.target.closest('[data-skill-name]');
+      if (nameEl) {
+        const item = state.skills.find(x => x.id === nameEl.getAttribute('data-skill-name'));
+        if (!item) return;
+        item.name = nameEl.value;
+        persist();
+        renderCV();
+        return;
+      }
+      const lvlEl = e.target.closest('[data-skill-level]');
+      if (lvlEl) {
+        const item = state.skills.find(x => x.id === lvlEl.getAttribute('data-skill-level'));
+        if (!item) return;
+        item.level = clamp(Number(lvlEl.value), 0, 100);
+        const val = lvlEl.parentElement.querySelector('.skill-level-val');
+        if (val) val.textContent = item.level + '%';
+        persist();
+        renderCV();
+      }
+    });
+    document.getElementById('skillsList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-id');
+      const action = btn.getAttribute('data-action');
+      const idx = state.skills.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      if (action === 'skill-del') state.skills.splice(idx, 1);
+      if (action === 'skill-up' && idx > 0) state.skills.splice(idx - 1, 0, state.skills.splice(idx, 1)[0]);
+      if (action === 'skill-down' && idx < state.skills.length - 1) state.skills.splice(idx + 1, 0, state.skills.splice(idx, 1)[0]);
+      renderSkills();
+      persist();
+      renderCV();
     });
 
     // design controls
@@ -1046,6 +1148,7 @@
     bindSeg('marginSwitch', 'margin', 'data-margin');
     bindSeg('photoSizeSwitch', 'photoSize', 'data-photosize');
     bindSeg('photoShapeSetting', 'photoShape', 'data-photoshape');
+    bindSeg('skillDisplaySwitch', 'skillDisplay', 'data-skilldisplay');
     document.getElementById('showPhotoToggle').addEventListener('change', (e) => {
       state.settings.showPhoto = e.target.checked;
       persist();
@@ -1584,7 +1687,11 @@
       education: Array.isArray(data.education) ? data.education.map(x => ({
         id: x.id || uid(), degree: x.degree || '', school: x.school || '', year: x.year || '', notes: x.notes || ''
       })) : d.education,
-      skills: Array.isArray(data.skills) ? data.skills.filter(x => typeof x === 'string' && x.trim()) : d.skills,
+      skills: Array.isArray(data.skills) ? data.skills.map(x => {
+        if (typeof x === 'string') return { id: uid(), name: x.trim(), level: 80 };
+        if (x && typeof x === 'object') return { id: x.id || uid(), name: String(x.name || '').trim(), level: clamp(Number(x.level ?? 80), 0, 100) };
+        return null;
+      }).filter(x => x && x.name) : d.skills,
       languages: Array.isArray(data.languages) ? data.languages.map(x => ({
         id: x.id || uid(), name: x.name || '', level: x.level || ''
       })) : d.languages,
@@ -1599,7 +1706,8 @@
         margin: ['narrow','normal','wide'].includes(s.margin) ? s.margin : 'normal',
         photoSize: ['s','m','l'].includes(s.photoSize) ? s.photoSize : 'm',
         photoShape: ['circle','rounded','square'].includes(s.photoShape) ? s.photoShape : (ps.shape || 'circle'),
-        headingCase: ['normal','upper'].includes(s.headingCase) ? s.headingCase : 'normal'
+        headingCase: ['normal','upper'].includes(s.headingCase) ? s.headingCase : 'normal',
+        skillDisplay: ['tags','bars','percent','stars','dots'].includes(s.skillDisplay) ? s.skillDisplay : 'tags'
       }
     };
   }
@@ -1633,6 +1741,9 @@
     });
     document.querySelectorAll('#photoShapeSetting .seg').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-photoshape') === (state.settings.photoShape || 'circle'));
+    });
+    document.querySelectorAll('#skillDisplaySwitch .seg').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-skilldisplay') === (state.settings.skillDisplay || 'tags'));
     });
     document.getElementById('showPhotoToggle').checked = !!state.settings.showPhoto;
     const upper = document.getElementById('headingUppercaseToggle');

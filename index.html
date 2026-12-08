@@ -291,14 +291,22 @@
               <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             </button>
             <div class="section-body">
-              <label class="field full">
-                <span data-i18n="skillsLabel">أضف مهارة واضغط Enter</span>
-                <div class="skills-input-wrap">
-                  <div id="skillsChips" class="chips"></div>
-                  <input type="text" id="skillInput" class="chip-input" placeholder="مثال: إدارة المشاريع" />
+              <div class="sub-control" style="margin-top:0;margin-bottom:14px;">
+                <span class="sub-control-label" data-i18n="skillDisplayLabel">طريقة عرض المستوى</span>
+                <div class="segmented segmented-wrap" id="skillDisplaySwitch">
+                  <button class="seg active" data-skilldisplay="tags" type="button" data-i18n="skillTags">بدون مستوى</button>
+                  <button class="seg" data-skilldisplay="bars" type="button" data-i18n="skillBars">خطوط</button>
+                  <button class="seg" data-skilldisplay="percent" type="button" data-i18n="skillPercent">نسبة %</button>
+                  <button class="seg" data-skilldisplay="stars" type="button" data-i18n="skillStars">نجوم</button>
+                  <button class="seg" data-skilldisplay="dots" type="button" data-i18n="skillDots">نقاط</button>
                 </div>
-              </label>
-              <p class="field-hint" data-i18n="skillsHint">افصل بين المهارات بالضغط على Enter بعد كل مهارة.</p>
+              </div>
+              <div id="skillsList" class="skills-list"></div>
+              <div class="skill-add-row">
+                <input type="text" id="skillInput" class="skill-add-input" placeholder="مثال: إدارة المشاريع" />
+                <button class="secondary-btn" id="addSkillBtn" type="button" data-i18n="addSkill">إضافة</button>
+              </div>
+              <p class="field-hint" data-i18n="skillsHint">أضف المهارة وحدد مستواها. يمكنك تغيير طريقة العرض في السيرة.</p>
             </div>
           </section>
 
