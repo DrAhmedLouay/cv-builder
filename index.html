@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منشئ السيرة الذاتية | CV Builder</title>
+  <meta name="description" content="أنشئ سيرة ذاتية احترافية بالعربية أو الإنجليزية، عدّلها مباشرة، وصدّرها PDF مجانًا." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LANDING / START -->
+  <div id="landing" class="landing">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="2" width="14" height="20" rx="2" fill="currentColor" opacity=".18"/><rect x="5" y="4" width="10" height="16" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h4M8 11h4M8 14h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M14 14l2.5 2.5 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name" data-i18n="brand">سيرتي</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="ghost-btn" id="langToggleLanding" type="button" aria-label="Switch language">
+          <span class="lang-pill">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow" data-i18n="eyebrow">مجاني · بدون علامة مائية · متوافق مع ATS</p>
+        <h1 class="hero-title" data-i18n="heroTitle">أنشئ سيرة ذاتية احترافية<br><span class="accent">تُلفت انتباه أصحاب العمل</span></h1>
+        <p class="hero-sub" data-i18n="heroSub">اكتب بياناتك، شاهد المعاينة مباشرة، وصدّر سيرتك الذاتية PDF خلال دقائق. يدعم العربية والإنجليزية.</p>
+
+        <div class="start-cards">
+          <button class="start-card primary-card" id="startNewBtn" type="button">
+            <div class="start-card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="start-card-body">
+              <span class="start-card-tag" data-i18n="recommended">موصى به</span>
+              <h2 data-i18n="startNew">إنشاء سيرة جديدة</h2>
+              <p data-i18n="startNewDesc">ابدأ من الصفر مع محرر سهل ومعاينة مباشرة.</p>
+            </div>
+            <span class="start-card-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+          </button>
+
+          <button class="start-card" id="importJsonBtn" type="button">
+            <div class="start-card-icon alt">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="start-card-body">
+              <h2 data-i18n="importCv">استيراد بيانات محفوظة</h2>
+              <p data-i18n="importCvDesc">حمّل ملف JSON سبق تصديره لاستكمال التعديل.</p>
+            </div>
+            <span class="start-card-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+          </button>
+          <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span data-i18n="trustAts">تصاميم متوافقة مع ATS</span>
+          </div>
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 4c2.5 2.5 4 5 4 8s-1.5 5.5-4 8c-2.5-2.5-4-5-4-8s1.5-5.5 4-8z" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span data-i18n="trustLang">عربي / English</span>
+          </div>
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v4m0 10v4M5 7l2.8 2.8m8.4 4.4L19 17M3 12h4m10 0h4M5 17l2.8-2.8m8.4-4.4L19 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span data-i18n="trustFree">تصدير PDF مجاني</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-preview" aria-hidden="true">
+        <div class="mock-page">
+          <div class="mock-header">
+            <div class="mock-avatar"></div>
+            <div class="mock-head-lines">
+              <div class="mock-line w60"></div>
+              <div class="mock-line w40 muted"></div>
+              <div class="mock-line w50 muted small"></div>
+            </div>
+          </div>
+          <div class="mock-body">
+            <div class="mock-col-side">
+              <div class="mock-block">
+                <div class="mock-line w70 accent-line"></div>
+                <div class="mock-line w90 small"></div>
+                <div class="mock-line w80 small"></div>
+                <div class="mock-line w85 small"></div>
+              </div>
+              <div class="mock-block">
+                <div class="mock-line w60 accent-line"></div>
+                <div class="mock-pill-row"><span></span><span></span><span></span></div>
+                <div class="mock-pill-row"><span></span><span></span></div>
+              </div>
+            </div>
+            <div class="mock-col-main">
+              <div class="mock-block">
+                <div class="mock-line w40 accent-line"></div>
+                <div class="mock-line w100 small"></div>
+                <div class="mock-line w95 small"></div>
+                <div class="mock-line w90 small"></div>
+              </div>
+              <div class="mock-block">
+                <div class="mock-line w35 accent-line"></div>
+                <div class="mock-line w70 small"></div>
+                <div class="mock-line w50 small muted"></div>
+                <div class="mock-line w100 small"></div>
+                <div class="mock-line w90 small"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="landing-footer">
+      <span data-i18n="footerNote">بياناتك تُحفظ محليًا في متصفحك.</span>
+    </footer>
+  </div>
+
+  <!-- EDITOR APP -->
+  <div id="app" class="app hidden">
+    <header class="app-topbar">
+      <div class="app-topbar-left">
+        <button class="ghost-btn icon-btn" id="backHomeBtn" type="button" title="الرئيسية" data-i18n-title="home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="brand small">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="2" width="14" height="20" rx="2" fill="currentColor" opacity=".18"/><rect x="5" y="4" width="10" height="16" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h4M8 11h4M8 14h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-name" data-i18n="brand">سيرتي</span>
+        </div>
+        <span class="save-indicator" id="saveIndicator">
+          <span class="save-dot"></span>
+          <span data-i18n="saved">محفوظ</span>
+        </span>
+      </div>
+      <div class="app-topbar-right">
+        <button class="ghost-btn" id="langToggleApp" type="button"><span class="lang-pill">EN</span></button>
+        <button class="ghost-btn hide-sm" id="exportJsonBtn" type="button" data-i18n="exportJson">حفظ البيانات</button>
+        <button class="primary-btn" id="downloadPdfBtn" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 19h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span data-i18n="downloadPdf">تحميل PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- LEFT: FORM -->
+      <div class="editor-panel">
+        <div class="panel-tabs">
+          <button class="panel-tab active" data-panel="content" type="button" data-i18n="tabContent">المحتوى</button>
+          <button class="panel-tab" data-panel="design" type="button" data-i18n="tabDesign">التصميم</button>
+        </div>
+
+        <div class="panel-body" id="panelContent">
+          <!-- Personal -->
+          <section class="form-section open" data-section="personal">
+            <button class="section-head" type="button">
+              <span class="section-head-left">
+                <span class="section-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <span class="section-title" data-i18n="secPersonal">المعلومات الشخصية</span>
+              </span>
+              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <div class="section-body">
+              <div class="photo-row">
+                <div class="photo-preview" id="photoPreview">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="photo-actions">
+                  <label class="secondary-btn file-label">
+                    <span data-i18n="uploadPhoto">رفع صورة</span>
+                    <input type="file" id="photoInput" accept="image/*" hidden />
+                  </label>
+                  <button class="ghost-btn small-btn" id="removePhotoBtn" type="button" data-i18n="removePhoto">إزالة</button>
+                </div>
+              </div>
+              <div class="field-grid">
+                <label class="field">
+                  <span data-i18n="fullName">الاسم الكامل</span>
+                  <input type="text" id="f_name" data-bind="personal.name" placeholder="مثال: أحمد محمد" />
+                </label>
+                <label class="field">
+                  <span data-i18n="jobTitle">المسمى الوظيفي</span>
+                  <input type="text" id="f_title" data-bind="personal.title" placeholder="مثال: مهندس برمجيات" />
+                </label>
+                <label class="field">
+                  <span data-i18n="email">البريد الإلكتروني</span>
+                  <input type="email" id="f_email" data-bind="personal.email" placeholder="name@example.com" dir="ltr" />
+                </label>
+                <label class="field">
+                  <span data-i18n="phone">رقم الهاتف</span>
+                  <input type="tel" id="f_phone" data-bind="personal.phone" placeholder="+966 5X XXX XXXX" dir="ltr" />
+                </label>
+                <label class="field">
+                  <span data-i18n="location">الموقع</span>
+                  <input type="text" id="f_location" data-bind="personal.location" placeholder="الرياض، السعودية" />
+                </label>
+                <label class="field">
+                  <span data-i18n="website">الموقع / LinkedIn</span>
+                  <input type="text" id="f_website" data-bind="personal.website" placeholder="linkedin.com/in/username" dir="ltr" />
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Summary -->
+          <section class="form-section" data-section="summary">
+            <button class="section-head" type="button">
+              <span class="section-head-left">
+                <span class="section-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 7h10M7 12h10M7 17h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <span class="section-title" data-i18n="secSummary">الملخص المهني</span>
+              </span>
+              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <div class="section-body">
+              <label class="field full">
+                <span data-i18n="summaryLabel">نبذة مختصرة عن خبراتك وأهدافك</span>
+                <textarea id="f_summary" data-bind="personal.summary" rows="5" placeholder="اكتب ملخصًا مهنيًا يبرز خبراتك وأهم إنجازاتك..."></textarea>
+              </label>
+              <p class="field-hint" data-i18n="summaryHint">نصيحة: 2-4 جمل تركز على سنوات الخبرة، التخصص، وأبرز إنجاز.</p>
+            </div>
+          </section>
+
+          <!-- Experience -->
+          <section class="form-section" data-section="experience">
+            <button class="section-head" type="button">
+              <span class="section-head-left">
+                <span class="section-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 7V5h6v2" stroke="currentColor" stroke-width="1.5"/></svg>
+                </span>
+                <span class="section-title" data-i18n="secExperience">الخبرة العملية</span>
+              </span>
+              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <div class="section-body">
+              <div id="experienceList" class="items-list"></div>
+              <button class="add-btn" id="addExperienceBtn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <span data-i18n="addExperience">إضافة خبرة</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Education -->
+          <section class="form-section" data-section="education">
+            <button class="section-head" type="button">
+              <span class="section-head-left">
+                <span class="section-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-5 9 5-9 5-9-5z" stroke="currentColor" stroke-width="1.5"/><path d="M7 11.5V15c0 1.7 2.2 3 5 3s5-1.3 5-3v-3.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                </span>
+                <span class="section-title" data-i18n="secEducation">التعليم</span>
+              </span>
+              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <div class="section-body">
+              <div id="educationList" class="items-list"></div>
+              <button class="add-btn" id="addEducationBtn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <span data-i18n="addEducation">إضافة تعليم</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Skills -->
+          <section class="form-section" data-section="skills">
+            <button class="section-head" type="button">
+              <span class="section-head-left">
+                <span class="section-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="section-title" data-i18n="secSkills">المهارات</span>
+              </span>
+              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <div class="section-body">
+              <label class="field full">
+                <span data-i18n="skillsLabel">أضف مهارة واضغط Enter</span>
+                <div class="skills-input-wrap">
+                  <div id="skillsChips" class="chips"></div>
+                  <input type="text" id="skillInput" class="chip-input" placeholder="مثال: إدارة المشاريع" />
+                </div>
+              </label>
+              <p class="field-hint" data-i18n="skillsHint">افصل بين المهارات بالضغط على Enter بعد كل مهارة.</p>
+            </div>
+          </section>
+
+          <!-- Languages -->
+          <section class="form-section" data-section="languages">
+            <button class="section-head" type="button">
+              <span class="section-head-left">
+                <span class="section-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M4 12h16M12 4c2.5 2.5 4 5 4 8s-1.5 5.5-4 8c-2.5-2.5-4-5-4-8s1.5-5.5 4-8z" stroke="currentColor" stroke-width="1.2"/></svg>
+                </span>
+                <span class="section-title" data-i18n="secLanguages">اللغات</span>
+              </span>
+              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <div class="section-body">
+              <div id="languagesList" class="items-list"></div>
+              <button class="add-btn" id="addLanguageBtn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <span data-i18n="addLanguage">إضافة لغة</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- DESIGN PANEL -->
+        <div class="panel-body hidden" id="panelDesign">
+          <div class="design-group">
+            <h3 class="design-label" data-i18n="templateLabel">النموذج</h3>
+            <div class="template-grid" id="templateGrid">
+              <button class="template-card selected" data-template="classic" type="button">
+                <div class="template-thumb thumb-classic">
+                  <div class="tt-head"></div><div class="tt-cols"><div class="tt-side"></div><div class="tt-main"><div></div><div></div><div></div></div></div>
+                </div>
+                <span data-i18n="tplClassic">كلاسيكي</span>
+              </button>
+              <button class="template-card" data-template="modern" type="button">
+                <div class="template-thumb thumb-modern">
+                  <div class="tt-side-m"></div><div class="tt-main-m"><div class="tt-bar"></div><div></div><div></div><div></div></div>
+                </div>
+                <span data-i18n="tplModern">عصري</span>
+              </button>
+              <button class="template-card" data-template="minimal" type="button">
+                <div class="template-thumb thumb-minimal">
+                  <div class="tt-top"></div><div class="tt-line"></div><div class="tt-blocks"><div></div><div></div><div></div></div>
+                </div>
+                <span data-i18n="tplMinimal">بسيط</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="design-group">
+            <h3 class="design-label" data-i18n="accentColor">لون التمييز</h3>
+            <div class="color-swatches" id="colorSwatches">
+              <button class="swatch selected" data-color="#1f6f5c" style="--sw:#1f6f5c" aria-label="Teal"></button>
+              <button class="swatch" data-color="#2563eb" style="--sw:#2563eb" aria-label="Blue"></button>
+              <button class="swatch" data-color="#7c3aed" style="--sw:#7c3aed" aria-label="Violet"></button>
+              <button class="swatch" data-color="#b45309" style="--sw:#b45309" aria-label="Amber"></button>
+              <button class="swatch" data-color="#0f766e" style="--sw:#0f766e" aria-label="Cyan"></button>
+              <button class="swatch" data-color="#1e293b" style="--sw:#1e293b" aria-label="Slate"></button>
+            </div>
+          </div>
+
+          <div class="design-group">
+            <h3 class="design-label" data-i18n="cvLang">لغة السيرة الذاتية</h3>
+            <div class="segmented" id="cvLangSwitch">
+              <button class="seg active" data-cvlang="ar" type="button">العربية</button>
+              <button class="seg" data-cvlang="en" type="button">English</button>
+            </div>
+            <p class="field-hint" data-i18n="cvLangHint">يغيّر اتجاه وتنسيق ورقة السيرة الذاتية.</p>
+          </div>
+
+          <div class="design-group">
+            <h3 class="design-label" data-i18n="fontLabel">الخط</h3>
+            <div class="segmented" id="fontSwitch">
+              <button class="seg active" data-font="Cairo" type="button">Cairo</button>
+              <button class="seg" data-font="Inter" type="button">Inter</button>
+            </div>
+          </div>
+
+          <div class="design-group">
+            <label class="toggle-row">
+              <div>
+                <span class="toggle-label" data-i18n="showPhoto">إظهار الصورة الشخصية</span>
+                <span class="toggle-sub" data-i18n="showPhotoSub">بعض الجهات تفضّل سيرة بدون صورة.</span>
+              </div>
+              <span class="toggle">
+                <input type="checkbox" id="showPhotoToggle" checked />
+                <span class="toggle-ui"></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="design-group danger-zone">
+            <button class="ghost-btn danger" id="resetBtn" type="button" data-i18n="resetData">مسح البيانات والبدء من جديد</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PREVIEW -->
+      <div class="preview-panel">
+        <div class="preview-toolbar">
+          <span class="preview-label" data-i18n="previewLabel">معاينة مباشرة</span>
+          <div class="zoom-controls">
+            <button class="ghost-btn icon-btn" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+            <span id="zoomLevel">100%</span>
+            <button class="ghost-btn icon-btn" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="preview-viewport" id="previewViewport">
+          <div class="preview-scale-wrap" id="previewScaleWrap">
+            <div id="cvPage" class="cv-page template-classic" dir="rtl" lang="ar">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile preview toggle -->
+  <button class="mobile-preview-fab hidden" id="mobilePreviewFab" type="button" data-i18n="previewLabel">معاينة</button>
+  <div class="mobile-preview-overlay hidden" id="mobilePreviewOverlay">
+    <div class="mobile-preview-sheet">
+      <div class="mobile-preview-head">
+        <span data-i18n="previewLabel">معاينة مباشرة</span>
+        <button class="ghost-btn icon-btn" id="closeMobilePreview" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="mobile-preview-body" id="mobilePreviewBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
