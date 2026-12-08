@@ -1645,3 +1645,65 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media print {
   .app-footer, .footer-credit { display: none !important; }
 }
+/* ============ MIDNIGHT BLUE THEME ============ */
+.swatch-midnight {
+  background: linear-gradient(135deg, #14253d 0%, #1d3557 58%, #c8a45c 58%, #e2c985 100%) !important;
+}
+.cv-page {
+  --cv-accent-2: var(--cv-accent);
+  --cv-sidebar-text: #ffffff;
+  --cv-sidebar-muted: rgba(255,255,255,.86);
+  --cv-skill-text: #1f4f45;
+}
+.cv-page.theme-midnight .cv-classic .cv-header,
+.cv-page.theme-midnight .cv-minimal .cv-header {
+  border-bottom-color: #c8a45c;
+}
+.cv-page.theme-midnight .cv-section-title {
+  border-bottom-color: #dbcfa8;
+  color: #14253d;
+}
+.cv-page.theme-midnight .cv-classic .cv-section-title::before,
+.cv-page.theme-midnight .cv-elegant .cv-section-title span {
+  color: #14253d;
+}
+.cv-page.theme-midnight .cv-title,
+.cv-page.theme-midnight .cv-entry-place,
+.cv-page.theme-midnight .cv-contact-item svg {
+  color: #9a7430;
+}
+.cv-page.theme-midnight .cv-skill {
+  color: #1a2f4a;
+  background: #f6f1e4;
+  border: 1px solid #eadfbf;
+}
+.cv-page.theme-midnight .cv-skill-meter-fill,
+.cv-page.theme-midnight .cv-skill-dots span.on,
+.cv-page.theme-midnight .cv-skill-stars span.on {
+  background: linear-gradient(90deg, #a87c2a, #d7b86a);
+  color: #b98a35;
+}
+.cv-page.theme-midnight .cv-skill-stars span.on { background: none; color: #c89a43; }
+.cv-page.theme-midnight .cv-minimal .cv-section-title::after,
+.cv-page.theme-midnight .cv-elegant .cv-section-title::before {
+  background: linear-gradient(90deg, #c8a45c, #e7d59a);
+}
+.cv-page.theme-midnight.template-modern .cv-sidebar {
+  background: linear-gradient(180deg, #0f1d31 0%, #162a45 100%);
+}
+.cv-page.theme-midnight.template-modern .cv-side-title {
+  border-bottom-color: rgba(200,164,92,.55);
+  color: #f2d98a;
+}
+.cv-page.theme-midnight.template-modern .cv-contact-item svg {
+  color: #e7cf86;
+}
+.cv-page.theme-midnight.template-modern .cv-skill {
+  background: rgba(200,164,92,.12);
+  color: #f7efcf;
+  border-color: rgba(200,164,92,.35);
+}
+.cv-page.theme-midnight.template-modern .cv-skill-meter { background: rgba(255,255,255,.18); }
+.cv-page.theme-midnight.template-modern .cv-skill-meter-fill { background: linear-gradient(90deg, #c89a43, #ecd98f); }
+.cv-page.theme-midnight.template-modern .cv-skill-stars span.on { color: #f0d77a; }
+.cv-page.theme-midnight.template-modern .cv-skill-dots span.on { background: #ecd98f; }

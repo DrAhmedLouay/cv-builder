@@ -823,6 +823,32 @@
     return `<p class="cv-entry-desc">${nl2brSafe(raw)}</p>`;
   }
 
+  function getAccentTheme(accent) {
+    const a = (accent || '').toLowerCase();
+    if (a === '#14253d') {
+      return {
+        accent: '#14253d',
+        accent2: '#c8a45c',
+        soft: '#eef2f7',
+        line: '#d8caa8',
+        muted: '#5f6b7a',
+        sidebarText: '#f7f2e7',
+        sidebarMuted: 'rgba(247,242,231,.82)',
+        skill: '#14253d'
+      };
+    }
+    return {
+      accent: accent || '#1f6f5c',
+      accent2: accent || '#1f6f5c',
+      soft: hexToSoft(accent || '#1f6f5c'),
+      line: '#dce5e2',
+      muted: '#5a6663',
+      sidebarText: '#ffffff',
+      sidebarMuted: 'rgba(255,255,255,.86)',
+      skill: '#1f4f45'
+    };
+  }
+
   function renderCV() {
     const root = document.getElementById('cvPage');
     const p = state.personal;
@@ -830,11 +856,18 @@
     const cvLang = s.cvLang || 'ar';
     const isAr = cvLang === 'ar';
     const L = I18N[cvLang] || I18N.ar;
+    const theme = getAccentTheme(s.accent);
 
     root.dir = isAr ? 'rtl' : 'ltr';
     root.lang = cvLang;
-    root.style.setProperty('--cv-accent', s.accent || '#1f6f5c');
-    root.style.setProperty('--cv-accent-soft', hexToSoft(s.accent || '#1f6f5c'));
+    root.style.setProperty('--cv-accent', theme.accent);
+    root.style.setProperty('--cv-accent-2', theme.accent2);
+    root.style.setProperty('--cv-accent-soft', theme.soft);
+    root.style.setProperty('--cv-line', theme.line);
+    root.style.setProperty('--cv-muted', theme.muted);
+    root.style.setProperty('--cv-sidebar-text', theme.sidebarText);
+    root.style.setProperty('--cv-sidebar-muted', theme.sidebarMuted);
+    root.style.setProperty('--cv-skill-text', theme.skill);
     root.style.fontFamily = `'${s.font || 'Cairo'}', ${s.font === 'Inter' ? "'Cairo', " : "'Inter', "}system-ui, sans-serif`;
     const classes = [
       'cv-page',
@@ -844,7 +877,8 @@
       `margin-${s.margin || 'normal'}`,
       `photo-${s.photoSize || 'm'}`,
       `photo-shape-${s.photoShape || 'circle'}`,
-      s.headingCase === 'upper' ? 'heading-upper' : ''
+      s.headingCase === 'upper' ? 'heading-upper' : '',
+      (s.accent || '').toLowerCase() === '#14253d' ? 'theme-midnight' : ''
     ].filter(Boolean);
     root.className = classes.join(' ');
 
